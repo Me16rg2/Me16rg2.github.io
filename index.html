@@ -1,161 +1,497 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="MOHAMMED QASIM — Personal Portfolio">
-<title>MOHAMMED QASIM | Personal Portfolio</title>
+<meta name="theme-color" content="#080a12">
+<meta name="description" content="MOHAMMED QASIM - Cybersecurity & Personal Portfolio">
+<title>MOHAMMED QASIM | Portfolio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <div class="grain"></div>
+
+<!-- HEADER -->
 <header class="header">
-  <a class="logo" href="#home"><span class="monogram">MQ</span><span>MOHAMMED <i>QASIM</i></span></a>
+  <a class="logo" href="#home">
+    <span class="monogram">MQ</span>
+    <span>MOHAMMED <i>QASIM</i></span>
+  </a>
+
   <nav id="nav">
     <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
     <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
     <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
-    <a href="#projects" data-ar="أعمالي" data-en="Projects">أعمالي</a>
+    <a href="#projects" data-ar="مشاريعي" data-en="Projects">مشاريعي</a>
+    <a href="#experience" data-ar="خبراتي" data-en="Experience">خبراتي</a>
+    <a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
+    <a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
     <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
-    <a href="#cv" data-ar="سيرتي الذاتية" data-en="My CV">سيرتي الذاتية</a>
+    <a href="#cv" data-ar="السيرة الذاتية" data-en="My CV">السيرة الذاتية</a>
   </nav>
+
   <div class="header-actions">
-    <button class="lang" id="langBtn" aria-label="Change language">EN</button>
-    <a class="availability" href="#contact"><span></span><b data-ar="متاح للتواصل" data-en="Available for contact">متاح للتواصل</b></a>
+    <button class="lang" id="langBtn">EN</button>
+    <a class="availability" href="#contact">
+      <span></span>
+      <b data-ar="متاح للتواصل" data-en="Available for contact">متاح للتواصل</b>
+    </a>
     <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
   </div>
 </header>
+
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-lines"></div>
   <div class="hero-inner">
+
     <div class="portrait-frame">
       <div class="portrait-glow"></div>
-      <img class="portrait" src="profile.jpg" alt="MOHAMMED QASIM" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'">
+      <img class="portrait" src="profile.jpg" alt="Mohammed Qasim"
+      onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'">
       <div class="portrait-fallback" id="portraitFallback">MQ</div>
       <span class="online-dot"></span>
     </div>
-    <div class="availability-pill"><span>✦</span><b data-ar="أهلاً بك في مساحتي الرقمية" data-en="Welcome to my digital space">أهلاً بك في مساحتي الرقمية</b></div>
+
+    <div class="availability-pill">
+      <span>✦</span>
+      <b data-ar="مرحباً بك في مساحتي الرقمية"
+         data-en="Welcome to my digital space">
+         مرحباً بك في مساحتي الرقمية
+      </b>
+    </div>
+
     <p class="intro" data-ar="مرحباً، أنا" data-en="HELLO, I'M">مرحباً، أنا</p>
+
     <h1>MOHAMMED <em>QASIM</em></h1>
-    <h2 data-ar="مهتم بالأمن السيبراني وتطوير الويب" data-en="Cybersecurity Enthusiast & Web Developer">مهتم بالأمن السيبراني وتطوير الويب</h2>
-    <p class="summary" data-ar="أجمع بين التفكير التقني والتصميم الراقي لبناء تجارب رقمية واضحة، عملية، وآمنة. أعمل باستمرار على تطوير مهاراتي وتحويل الأفكار إلى مشاريع ذات قيمة." data-en="I combine technical thinking with refined design to build clear, practical, and secure digital experiences. I continuously develop my skills and turn ideas into meaningful projects.">أجمع بين التفكير التقني والتصميم الراقي لبناء تجارب رقمية واضحة، عملية، وآمنة. أعمل باستمرار على تطوير مهاراتي وتحويل الأفكار إلى مشاريع ذات قيمة.</p>
+
+    <h2 data-ar="مهتم بالأمن السيبراني وتطوير الويب"
+        data-en="Cybersecurity Enthusiast & Web Developer">
+        مهتم بالأمن السيبراني وتطوير الويب
+    </h2>
+
+    <p class="summary"
+       data-ar="أجمع بين التفكير التقني والتصميم الإبداعي لبناء تجارب رقمية حديثة وعملية وآمنة. شغوف بالتكنولوجيا والتعلم المستمر وتطوير الحلول الرقمية."
+       data-en="I combine technical thinking and creative design to build modern, practical and secure digital experiences. Passionate about technology and continuous learning.">
+       أجمع بين التفكير التقني والتصميم الإبداعي لبناء تجارب رقمية حديثة وعملية وآمنة.
+    </p>
+
     <div class="chips">
-      <span data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</span>
-      <span data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</span>
-      <span data-ar="تصميم الواجهات" data-en="UI Design">تصميم الواجهات</span>
+      <span>Cybersecurity</span>
+      <span>Web Development</span>
+      <span>Networking</span>
+      <span>UI/UX Design</span>
     </div>
+
     <div class="hero-buttons">
-      <a class="button gold" href="#projects"><span data-ar="استكشف أعمالي" data-en="Explore My Work">استكشف أعمالي</span><b>↗</b></a>
-      <a class="button outline" href="#contact" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
+      <a class="button gold" href="#projects">
+        <span data-ar="استكشف أعمالي" data-en="Explore My Work">استكشف أعمالي</span>
+        <b>↗</b>
+      </a>
+      <a class="button outline" href="#contact"
+         data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
     </div>
-    <a class="scroll" href="#about"><span></span><b data-ar="مرر للأسفل" data-en="SCROLL TO EXPLORE">مرر للأسفل</b></a>
+
+    <a class="scroll" href="#about">
+      <span></span>
+      <b data-ar="اكتشف المزيد" data-en="SCROLL TO EXPLORE">اكتشف المزيد</b>
+    </a>
   </div>
-  <div class="side-label">PERSONAL PORTFOLIO · 2026</div>
+
+  <div class="side-label">MOHAMMED QASIM · PORTFOLIO</div>
 </section>
 
+<!-- ABOUT -->
 <section class="section" id="about">
-  <div class="section-title"><small>01 / ABOUT</small><h2 data-ar="نبذة عني" data-en="A LITTLE ABOUT ME">نبذة عني</h2></div>
+  <div class="section-title">
+    <small>01 / ABOUT ME</small>
+    <h2 data-ar="نبذة عني" data-en="ABOUT ME">نبذة عني</h2>
+  </div>
+
   <div class="about-panel">
     <div class="about-mark">MQ<span>.</span></div>
-    <div><h3 data-ar="التقنية شغف، والتفاصيل تصنع الفرق." data-en="Technology is a passion. Details make the difference.">التقنية شغف، والتفاصيل تصنع الفرق.</h3>
-    <p data-ar="أنا محمد قاسم، مهتم بمجالات الأمن السيبراني والبرمجة وتصميم المواقع. أؤمن بالتعلم المستمر، والعمل المنظم، وبأن الحل الجيد يجب أن يكون آمناً وسهل الاستخدام وجميلاً في الوقت نفسه." data-en="I'm Mohammed Qasim, interested in cybersecurity, programming, and web design. I believe in continuous learning, thoughtful execution, and solutions that are secure, usable, and visually refined.">أنا محمد قاسم، مهتم بمجالات الأمن السيبراني والبرمجة وتصميم المواقع. أؤمن بالتعلم المستمر، والعمل المنظم، وبأن الحل الجيد يجب أن يكون آمناً وسهل الاستخدام وجميلاً في الوقت نفسه.</p></div>
+    <div>
+      <h3 data-ar="التقنية شغف، والتفاصيل تصنع الفرق."
+          data-en="Technology is a passion. Details make the difference.">
+          التقنية شغف، والتفاصيل تصنع الفرق.
+      </h3>
+      <p data-ar="أنا محمد قاسم شمخي، مهتم بمجالات الأمن السيبراني والشبكات والبرمجة وتطوير المواقع. أسعى إلى تطوير مهاراتي التقنية باستمرار وبناء مشاريع تجمع بين الأمان والأداء والتصميم."
+         data-en="I'm Mohammed Qasim Shamkhi, interested in cybersecurity, networking, programming and web development. I continuously develop my technical skills and build projects combining security, performance and design.">
+         أنا محمد قاسم شمخي، مهتم بمجالات الأمن السيبراني والشبكات والبرمجة وتطوير المواقع.
+      </p>
+    </div>
   </div>
 </section>
 
-<section class="section" id="services">
-  <div class="section-title"><small>02 / EXPERTISE</small><h2 data-ar="مجالات اهتمامي" data-en="WHAT I FOCUS ON">مجالات اهتمامي</h2></div>
-  <div class="service-grid">
-    <article class="service"><span class="number">01</span><div class="icon">⌘</div><h3 data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</h3><p data-ar="الشبكات، أساسيات الحماية، وتحليل المخاطر والتوعية بالممارسات الأمنية." data-en="Networking, security fundamentals, risk awareness, and defensive security practices.">الشبكات، أساسيات الحماية، وتحليل المخاطر والتوعية بالممارسات الأمنية.</p></article>
-    <article class="service"><span class="number">02</span><div class="icon">⌁</div><h3 data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</h3><p data-ar="بناء صفحات ومواقع متجاوبة بهيكل واضح وتجربة استخدام سلسة." data-en="Building responsive websites with clean structure and smooth user experiences.">بناء صفحات ومواقع متجاوبة بهيكل واضح وتجربة استخدام سلسة.</p></article>
-    <article class="service"><span class="number">03</span><div class="icon">✧</div><h3 data-ar="تصميم الواجهات" data-en="Interface Design">تصميم الواجهات</h3><p data-ar="واجهات أنيقة توازن بين الهوية البصرية وسهولة الاستخدام." data-en="Elegant interfaces balancing visual identity with usability.">واجهات أنيقة توازن بين الهوية البصرية وسهولة الاستخدام.</p></article>
+<!-- STATS -->
+<section class="section stats-section">
+  <div class="section-title">
+    <small>02 / OVERVIEW</small>
+    <h2 data-ar="مجالات تركيزي" data-en="MY FOCUS AREAS">مجالات تركيزي</h2>
   </div>
-</section>
 
-<section class="section" id="projects">
-  <div class="section-title"><small>03 / SELECTED WORK</small><h2 data-ar="مشاريع مختارة" data-en="SELECTED PROJECTS">مشاريع مختارة</h2></div>
- 
-<div class="projects">
-
-  <article class="project">
-    <div class="project-visual visual-one">
+  <div class="stats-grid">
+    <article class="stat-card">
       <span>01</span>
-      <b>NETWORK<br>ENGINEERING</b>
-      <i>⌘</i>
-    </div>
-    <div class="project-caption">
-      <div>
-        <h3>Network Routing Labs</h3>
-        <p>RIP, Static Routing and NAT using Cisco Packet Tracer.</p>
-      </div>
-      <label>ACADEMIC LAB</label>
-    </div>
-  </article>
-
-  <article class="project">
-    <div class="project-visual visual-two">
+      <h3>Cybersecurity</h3>
+      <p data-ar="الأمن والحماية الرقمية" data-en="Digital Security">الأمن والحماية الرقمية</p>
+    </article>
+    <article class="stat-card">
       <span>02</span>
-      <b>PACKET<br>ANALYSIS</b>
-      <i>◈</i>
-    </div>
-    <div class="project-caption">
-      <div>
-        <h3>IPv4 Header Analysis</h3>
-        <p>TTL, Protocol, Source IP and Destination IP analysis.</p>
-      </div>
-      <label>ACADEMIC LAB</label>
-    </div>
-  </article>
-
-  <article class="project">
-    <div class="project-visual visual-three">
+      <h3>Networking</h3>
+      <p data-ar="الشبكات والبنية التحتية" data-en="Networks & Infrastructure">الشبكات والبنية التحتية</p>
+    </article>
+    <article class="stat-card">
       <span>03</span>
-      <b>CRYPTO<br>GRAPHY</b>
-      <i>⌬</i>
-    </div>
-    <div class="project-caption">
-      <div>
-        <h3>SHA-256 Cryptography</h3>
-        <p>Hashing, Data Integrity and Avalanche Effect.</p>
-      </div>
-      <label>ACADEMIC LAB</label>
-    </div>
-  </article>
-
-</div>
-
-<p class="note">
-  These projects represent academic exercises and practical learning labs.
-</p>
-  <p class="note" data-ar="هذه بطاقات نموذجية؛ استبدلها بمشاريعك الفعلية وروابطها قبل النشر." data-en="These are sample project cards. Replace them with your real projects and links before publishing.">هذه بطاقات نموذجية؛ استبدلها بمشاريعك الفعلية وروابطها قبل النشر.</p>
-</section>
-
-<section class="contact" id="contact">
-  <small>04 / GET IN TOUCH</small>
-  <h2 data-ar="لنبنِ شيئاً مميزاً." data-en="LET'S BUILD SOMETHING<br>MEANINGFUL.">لنبنِ شيئاً مميزاً.</h2>
-  <p data-ar="للتواصل بشأن المشاريع أو التعاون، يسعدني استقبال رسالتك." data-en="For project inquiries or collaboration, feel free to get in touch.">للتواصل بشأن المشاريع أو التعاون، يسعدني استقبال رسالتك.</p>
-  <div class="contact-buttons">
-    <a class="button gold" href="mailto:YOUR_EMAIL@example.com" data-ar="راسلني عبر البريد ↗" data-en="EMAIL ME ↗">راسلني عبر البريد ↗</a>
-    <a class="button outline" href="https://github.com/Me16rg2" target="_blank" rel="noreferrer">GITHUB ↗</a>
+      <h3>Development</h3>
+      <p data-ar="البرمجة وتطوير الويب" data-en="Programming & Web Development">البرمجة وتطوير الويب</p>
+    </article>
   </div>
 </section>
-  <section id="cv" class="cv-section">
-    <h2>My Professional CV</h2>
-    <p>MOHAMMED QASIM</p>
 
-    <iframe
-        src="cv.html"
-        width="100%"
-        height="1000"
-        style="border:0; border-radius:12px;">
-    </iframe>
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-title">
+    <small>03 / EXPERTISE</small>
+    <h2 data-ar="مجالات اهتمامي" data-en="WHAT I FOCUS ON">مجالات اهتمامي</h2>
+  </div>
+
+  <div class="service-grid">
+    <article class="service">
+      <span class="number">01</span>
+      <div class="icon">⌘</div>
+      <h3 data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</h3>
+      <p data-ar="أساسيات الحماية وتحليل المخاطر ومفاهيم أمن المعلومات."
+         data-en="Security fundamentals, risk analysis and information security concepts.">
+         أساسيات الحماية وتحليل المخاطر ومفاهيم أمن المعلومات.
+      </p>
+    </article>
+
+    <article class="service">
+      <span class="number">02</span>
+      <div class="icon">⌁</div>
+      <h3 data-ar="الشبكات" data-en="Networking">الشبكات</h3>
+      <p data-ar="الشبكات وتوجيه البيانات وإعداد بيئات الشبكات باستخدام أدوات المحاكاة."
+         data-en="Networking, routing and network configuration using simulation tools.">
+         الشبكات وتوجيه البيانات وإعداد بيئات الشبكات.
+      </p>
+    </article>
+
+    <article class="service">
+      <span class="number">03</span>
+      <div class="icon">✧</div>
+      <h3 data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</h3>
+      <p data-ar="إنشاء مواقع إلكترونية متجاوبة بواجهات حديثة."
+         data-en="Creating responsive websites with modern interfaces.">
+         إنشاء مواقع إلكترونية متجاوبة بواجهات حديثة.
+      </p>
+    </article>
+
+    <article class="service">
+      <span class="number">04</span>
+      <div class="icon">◈</div>
+      <h3 data-ar="تصميم الواجهات" data-en="UI/UX Design">تصميم الواجهات</h3>
+      <p data-ar="تصميم تجارب استخدام واضحة وأنيقة."
+         data-en="Designing clear and elegant user experiences.">
+         تصميم تجارب استخدام واضحة وأنيقة.
+      </p>
+    </article>
+
+    <article class="service">
+      <span class="number">05</span>
+      <div class="icon">⌬</div>
+      <h3 data-ar="البرمجة" data-en="Programming">البرمجة</h3>
+      <p data-ar="حل المشكلات وبناء التطبيقات باستخدام لغات البرمجة."
+         data-en="Problem solving and application development using programming languages.">
+         حل المشكلات وبناء التطبيقات.
+      </p>
+    </article>
+
+    <article class="service">
+      <span class="number">06</span>
+      <div class="icon">⛨</div>
+      <h3 data-ar="البنية الآمنة" data-en="Secure Architecture">البنية الآمنة</h3>
+      <p data-ar="الاهتمام بمفاهيم تصميم الأنظمة الرقمية الآمنة."
+         data-en="Exploring secure digital system architecture concepts.">
+         الاهتمام بمفاهيم تصميم الأنظمة الرقمية الآمنة.
+      </p>
+    </article>
+  </div>
 </section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-title">
+    <small>04 / SELECTED WORK</small>
+    <h2 data-ar="مشاريعي وأعمالي" data-en="SELECTED PROJECTS">مشاريعي وأعمالي</h2>
+  </div>
+
+  <div class="projects">
+    <article class="project">
+      <div class="project-visual visual-one">
+        <span>01</span>
+        <b>NETWORK<br>ENGINEERING</b>
+        <i>⌘</i>
+      </div>
+      <div class="project-caption">
+        <div>
+          <h3>Network Routing Labs</h3>
+          <p>RIP, Static Routing and NAT using Cisco Packet Tracer.</p>
+        </div>
+        <label>ACADEMIC LAB</label>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-visual visual-two">
+        <span>02</span>
+        <b>PACKET<br>ANALYSIS</b>
+        <i>◈</i>
+      </div>
+      <div class="project-caption">
+        <div>
+          <h3>IPv4 Header Analysis</h3>
+          <p>TTL, Protocol, Source IP and Destination IP.</p>
+        </div>
+        <label>NETWORKING</label>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-visual visual-three">
+        <span>03</span>
+        <b>CRYPTO<br>GRAPHY</b>
+        <i>⌬</i>
+      </div>
+      <div class="project-caption">
+        <div>
+          <h3>SHA-256 Cryptography</h3>
+          <p>Hashing, Data Integrity and Avalanche Effect.</p>
+        </div>
+        <label>CYBERSECURITY</label>
+      </div>
+    </article>
+  </div>
+
+  <p class="note" data-ar="تتضمن هذه المجموعة نماذج من الأعمال والتطبيقات الأكاديمية."
+     data-en="This collection includes examples of academic projects and practical exercises.">
+     تتضمن هذه المجموعة نماذج من الأعمال والتطبيقات الأكاديمية.
+  </p>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-title">
+    <small>05 / JOURNEY</small>
+    <h2 data-ar="رحلتي التقنية" data-en="MY JOURNEY">رحلتي التقنية</h2>
+  </div>
+
+  <div class="timeline">
+    <article class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <small>01 / LEARNING</small>
+        <h3 data-ar="التعلم الأكاديمي" data-en="Academic Learning">التعلم الأكاديمي</h3>
+        <p data-ar="دراسة مفاهيم الحاسوب والشبكات والأمن السيبراني وتطوير الأساس التقني."
+           data-en="Studying computer science, networking and cybersecurity fundamentals.">
+           دراسة مفاهيم الحاسوب والشبكات والأمن السيبراني.
+        </p>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <small>02 / PRACTICE</small>
+        <h3 data-ar="التطبيق العملي" data-en="Practical Experience">التطبيق العملي</h3>
+        <p data-ar="التدرب على أدوات الشبكات والأنظمة والبرمجة والمختبرات التعليمية."
+           data-en="Practicing networking tools, systems, programming and educational labs.">
+           التدرب على أدوات الشبكات والأنظمة والبرمجة.
+        </p>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <small>03 / DEVELOPMENT</small>
+        <h3 data-ar="التطوير المستمر" data-en="Continuous Development">التطوير المستمر</h3>
+        <p data-ar="تطوير المشاريع الشخصية وبناء الخبرة التقنية وتعلم تقنيات جديدة."
+           data-en="Developing personal projects, building technical experience and learning new technologies.">
+           تطوير المشاريع الشخصية وتعلم تقنيات جديدة.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-title">
+    <small>06 / TECHNOLOGIES</small>
+    <h2 data-ar="المهارات والتقنيات" data-en="SKILLS & TECHNOLOGIES">المهارات والتقنيات</h2>
+  </div>
+
+  <div class="skills-grid">
+    <article class="skill-card">
+      <span>01</span>
+      <h3>Cybersecurity</h3>
+      <p>Security Fundamentals · Kali Linux · CTF</p>
+    </article>
+
+    <article class="skill-card">
+      <span>02</span>
+      <h3>Networking</h3>
+      <p>TCP/IP · IPv4 · RIP · Cisco Packet Tracer</p>
+    </article>
+
+    <article class="skill-card">
+      <span>03</span>
+      <h3>Programming</h3>
+      <p>C++ · Python · JavaScript</p>
+    </article>
+
+    <article class="skill-card">
+      <span>04</span>
+      <h3>Web Development</h3>
+      <p>HTML5 · CSS3 · JavaScript</p>
+    </article>
+
+    <article class="skill-card">
+      <span>05</span>
+      <h3>Security Tools</h3>
+      <p>Subfinder · httpx · Sherlock</p>
+    </article>
+
+    <article class="skill-card">
+      <span>06</span>
+      <h3>Development Tools</h3>
+      <p>GitHub · Linux · VS Code</p>
+    </article>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="section-title">
+    <small>07 / GALLERY</small>
+    <h2 data-ar="معرض الأعمال" data-en="MY GALLERY">معرض الأعمال</h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item gallery-one">
+      <span>01</span>
+      <h3>Cybersecurity</h3>
+      <p>Security & Research</p>
+    </div>
+
+    <div class="gallery-item gallery-two">
+      <span>02</span>
+      <h3>Networking</h3>
+      <p>Network Engineering</p>
+    </div>
+
+    <div class="gallery-item gallery-three">
+      <span>03</span>
+      <h3>Development</h3>
+      <p>Web & Programming</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section values-section">
+  <div class="section-title">
+    <small>08 / PHILOSOPHY</small>
+    <h2 data-ar="ما أؤمن به" data-en="WHAT I BELIEVE">ما أؤمن به</h2>
+  </div>
+
+  <div class="values-panel">
+    <div class="about-mark">“</div>
+    <div>
+      <h3 data-ar="التعلم المستمر هو أساس التطور."
+          data-en="Continuous learning is the foundation of growth.">
+          التعلم المستمر هو أساس التطور.
+      </h3>
+      <p data-ar="أؤمن بأن المعرفة التقنية لا تتوقف، وأن الإبداع الحقيقي يبدأ من الفضول والتجربة والعمل الجاد."
+         data-en="I believe technical knowledge never stops evolving, and real innovation begins with curiosity, experimentation and hard work.">
+         أؤمن بأن المعرفة التقنية لا تتوقف، وأن الإبداع الحقيقي يبدأ من الفضول والتجربة والعمل الجاد.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <small>09 / GET IN TOUCH</small>
+  <h2 data-ar="لنبنِ شيئاً مميزاً."
+      data-en="LET'S BUILD SOMETHING MEANINGFUL.">
+      لنبنِ شيئاً مميزاً.
+  </h2>
+
+  <p data-ar="للتواصل بشأن المشاريع أو التعاون، يسعدني استقبال رسالتك."
+     data-en="For project inquiries or collaboration, feel free to get in touch.">
+     للتواصل بشأن المشاريع أو التعاون، يسعدني استقبال رسالتك.
+  </p>
+
+  <div class="contact-buttons">
+    <a class="button gold" href="mailto:YOUR_EMAIL@example.com">
+      EMAIL ME ↗
+    </a>
+    <a class="button outline" href="https://github.com/Me16rg2"
+       target="_blank" rel="noopener noreferrer">
+      GITHUB ↗
+    </a>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv" class="cv-section">
+  <div class="section-title">
+    <small>10 / CURRICULUM VITAE</small>
+    <h2 data-ar="سيرتي الذاتية" data-en="MY PROFESSIONAL CV">سيرتي الذاتية</h2>
+  </div>
+
+  <p>MOHAMMED QASIM</p>
+
+  <iframe
+    src="cv.html"
+    title="Mohammed Qasim CV"
+    width="100%"
+    height="1000"
+    loading="lazy"
+    style="border:0;border-radius:12px;">
+  </iframe>
+
+  <a class="button gold" href="cv.html" target="_blank">
+    OPEN CV ↗
+  </a>
+</section>
+
 </main>
-<footer><a class="logo" href="#home"><span class="monogram">MQ</span><span>MOHAMMED <i>QASIM</i></span></a><span>© <b id="year"></b> MOHAMMED QASIM</span><a href="#home" data-ar="العودة للأعلى ↑" data-en="BACK TO TOP ↑">العودة للأعلى ↑</a></footer>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#home">
+    <span class="monogram">MQ</span>
+    <span>MOHAMMED <i>QASIM</i></span>
+  </a>
+
+  <span>© <b id="year"></b> MOHAMMED QASIM</span>
+
+  <a href="#home" data-ar="العودة للأعلى ↑" data-en="BACK TO TOP ↑">
+    العودة للأعلى ↑
+  </a>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
