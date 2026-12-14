@@ -1,0 +1,498 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MOHAMMED QASIM | Professional CV</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #090909;
+    color: #eee8dc;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #b99a6240;
+}
+
+.logo {
+    color: #d2b477;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+button, .btn {
+    background: #b99a62;
+    color: #090909;
+    border: none;
+    padding: 11px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+button:hover, .btn:hover {
+    background: #e0c58e;
+}
+
+main {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 25px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.hero img {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border: 3px solid #b99a62;
+    border-radius: 50%;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #d2b477;
+}
+
+h2 {
+    color: #d2b477;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+section {
+    padding: 25px;
+    margin: 22px 0;
+    border: 1px solid #b99a6240;
+    background: #ffffff05;
+    border-radius: 8px;
+}
+
+p {
+    color: #c9c3b8;
+}
+
+ul {
+    padding-left: 24px;
+}
+
+li {
+    margin: 8px 0;
+    color: #c9c3b8;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    border-top: 1px solid #b99a6230;
+}
+
+body.ar {
+    direction: rtl;
+}
+
+body.ar ul {
+    padding-right: 24px;
+    padding-left: 0;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header button,
+    .actions {
+        display: none;
+    }
+
+    section {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    p, li {
+        color: #333;
+    }
+
+    .hero img {
+        border-color: #777;
+    }
+
+    footer {
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MQ | PORTFOLIO</div>
+    <button onclick="changeLang()">AR / EN</button>
+</header>
+
+<main>
+
+<div class="hero">
+
+    <img src="profile.jpg" alt="Mohammed Qasim">
+
+    <h1>MOHAMMED QASIM</h1>
+
+    <h2 id="role">
+        Cybersecurity Enthusiast | Penetration Testing
+    </h2>
+
+    <p id="location">Karbala, Iraq</p>
+
+    <div class="actions">
+
+        <button onclick="window.print()" id="download">
+            Download CV / PDF
+        </button>
+
+        <a class="btn" href="index.html" id="home">
+            Back to Website
+        </a>
+
+    </div>
+
+</div>
+
+<section>
+    <h2 id="aboutTitle">Professional Profile</h2>
+
+    <p id="aboutText">
+        Cybersecurity enthusiast with a strong interest in
+        penetration testing, network security, Linux systems
+        and web development. Interested in practical security
+        labs, ethical hacking methodologies and continuous
+        technical development. Focused on building knowledge
+        and developing secure digital solutions.
+    </p>
+</section>
+
+<section>
+    <h2 id="skillsTitle">Technical Skills</h2>
+
+    <ul id="skills">
+
+        <li>Cybersecurity Fundamentals</li>
+
+        <li>Penetration Testing Fundamentals</li>
+
+        <li>Kali Linux and Linux Command Line</li>
+
+        <li>Computer Networks and Routing</li>
+
+        <li>Network Security Fundamentals</li>
+
+        <li>HTML, CSS and JavaScript</li>
+
+        <li>Python and C++ Fundamentals</li>
+
+        <li>Cisco Packet Tracer</li>
+
+        <li>Ethical Hacking Practical Labs</li>
+
+    </ul>
+</section>
+
+<section>
+    <h2 id="projectsTitle">Practical Projects</h2>
+
+    <ul id="projects">
+
+        <li>Personal Portfolio Website using GitHub Pages</li>
+
+        <li>Computer Networking Labs using Cisco Packet Tracer</li>
+
+        <li>Cybersecurity Learning and Practical Exercises</li>
+
+        <li>Linux and Kali Linux Practice Environments</li>
+
+    </ul>
+</section>
+
+<section>
+    <h2 id="educationTitle">Education</h2>
+
+    <p id="educationText">
+        University: Al-Zahrawi University<br>
+        Department: CSE<br>
+        Field of Interest: Penetration Testing
+    </p>
+</section>
+
+<section>
+    <h2 id="interestsTitle">Professional Interests</h2>
+
+    <ul id="interests">
+
+        <li>Penetration Testing</li>
+
+        <li>Security Operations Center (SOC)</li>
+
+        <li>Network Security</li>
+
+        <li>Web Application Security</li>
+
+        <li>Ethical Hacking</li>
+
+    </ul>
+</section>
+
+<section>
+    <h2 id="contactTitle">Contact Information</h2>
+
+    <p>
+        Email: Add your email address
+    </p>
+
+    <p>
+        GitHub:
+        <a href="https://github.com/Me16rg2"
+           style="color:#d2b477">
+           github.com/Me16rg2
+        </a>
+    </p>
+
+    <p>
+        Website:
+        <a href="https://me16rg2.github.io"
+           style="color:#d2b477">
+           me16rg2.github.io
+        </a>
+    </p>
+
+    <p id="social">
+        LinkedIn: Add your profile link
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 MOHAMMED QASIM | All Rights Reserved
+</footer>
+
+<script>
+
+let arabic = false;
+
+function changeLang() {
+
+    arabic = !arabic;
+
+    document.body.classList.toggle("ar", arabic);
+
+    document.documentElement.lang =
+        arabic ? "ar" : "en";
+
+    document.documentElement.dir =
+        arabic ? "rtl" : "ltr";
+
+    const translations = {
+
+        role: [
+            "Cybersecurity Enthusiast | Penetration Testing",
+            "مهتم بالأمن السيبراني | اختبار الاختراق"
+        ],
+
+        location: [
+            "Karbala, Iraq",
+            "كربلاء، العراق"
+        ],
+
+        download: [
+            "Download CV / PDF",
+            "تحميل السيرة الذاتية PDF"
+        ],
+
+        home: [
+            "Back to Website",
+            "العودة إلى الموقع"
+        ],
+
+        aboutTitle: [
+            "Professional Profile",
+            "النبذة المهنية"
+        ],
+
+        aboutText: [
+            "Cybersecurity enthusiast with a strong interest in penetration testing, network security, Linux systems and web development. Interested in practical security labs, ethical hacking methodologies and continuous technical development. Focused on building knowledge and developing secure digital solutions.",
+            "مهتم بالأمن السيبراني مع اهتمام خاص باختبار الاختراق وأمن الشبكات وأنظمة لينكس وتطوير الويب. أسعى إلى تطوير مهاراتي من خلال المختبرات الأمنية والتطبيقات العملية ومنهجيات الاختبار الأخلاقي، مع التركيز على بناء المعرفة وتطوير الحلول الرقمية الآمنة."
+        ],
+
+        skillsTitle: [
+            "Technical Skills",
+            "المهارات التقنية"
+        ],
+
+        projectsTitle: [
+            "Practical Projects",
+            "المشاريع العملية"
+        ],
+
+        educationTitle: [
+            "Education",
+            "التعليم"
+        ],
+
+        educationText: [
+            "University: Al-Zahrawi University<br>Department: CSE<br>Field of Interest: Penetration Testing",
+            "الجامعة: جامعة الزهراوي<br>القسم: CSE<br>مجال الاهتمام: اختبار الاختراق"
+        ],
+
+        interestsTitle: [
+            "Professional Interests",
+            "الاهتمامات المهنية"
+        ],
+
+        contactTitle: [
+            "Contact Information",
+            "معلومات التواصل"
+        ],
+
+        social: [
+            "LinkedIn: Add your profile link",
+            "LinkedIn: أضف رابط حسابك"
+        ]
+
+    };
+
+    for (const id in translations) {
+
+        const element = document.getElementById(id);
+
+        element.innerHTML =
+            translations[id][arabic ? 1 : 0];
+
+    }
+
+    document.getElementById("skills").innerHTML =
+        arabic ?
+
+        `
+        <li>أساسيات الأمن السيبراني</li>
+        <li>أساسيات اختبار الاختراق</li>
+        <li>Kali Linux وأنظمة Linux</li>
+        <li>شبكات الحاسوب والتوجيه</li>
+        <li>أساسيات أمن الشبكات</li>
+        <li>HTML وCSS وJavaScript</li>
+        <li>أساسيات Python وC++</li>
+        <li>Cisco Packet Tracer</li>
+        <li>مختبرات الاختراق الأخلاقي</li>
+        ` :
+
+        `
+        <li>Cybersecurity Fundamentals</li>
+        <li>Penetration Testing Fundamentals</li>
+        <li>Kali Linux and Linux Command Line</li>
+        <li>Computer Networks and Routing</li>
+        <li>Network Security Fundamentals</li>
+        <li>HTML, CSS and JavaScript</li>
+        <li>Python and C++ Fundamentals</li>
+        <li>Cisco Packet Tracer</li>
+        <li>Ethical Hacking Practical Labs</li>
+        `;
+
+    document.getElementById("projects").innerHTML =
+        arabic ?
+
+        `
+        <li>تصميم موقع شخصي باستخدام GitHub Pages</li>
+        <li>مختبرات شبكات باستخدام Cisco Packet Tracer</li>
+        <li>تمارين وتطبيقات عملية في الأمن السيبراني</li>
+        <li>بيئات تدريب Linux وKali Linux</li>
+        ` :
+
+        `
+        <li>Personal Portfolio Website using GitHub Pages</li>
+        <li>Computer Networking Labs using Cisco Packet Tracer</li>
+        <li>Cybersecurity Learning and Practical Exercises</li>
+        <li>Linux and Kali Linux Practice Environments</li>
+        `;
+
+    document.getElementById("interests").innerHTML =
+        arabic ?
+
+        `
+        <li>اختبار الاختراق</li>
+        <li>مركز العمليات الأمنية SOC</li>
+        <li>أمن الشبكات</li>
+        <li>أمن تطبيقات الويب</li>
+        <li>الاختراق الأخلاقي</li>
+        ` :
+
+        `
+        <li>Penetration Testing</li>
+        <li>Security Operations Center (SOC)</li>
+        <li>Network Security</li>
+        <li>Web Application Security</li>
+        <li>Ethical Hacking</li>
+        `;
+
+}
+
+</script>
+
+</body>
+</html>
+```
