@@ -90,3 +90,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+/* SCROLL REVEAL EFFECT */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SMOOTH HOVER EFFECT */
+
+.service,
+.project,
+.button,
+.header nav a {
+    transition: all .35s ease;
+}
+
+/* MOBILE MENU */
+
+@media(max-width:760px) {
+
+    .header nav.active {
+        display: flex;
+        animation: menuAnimation .3s ease;
+    }
+
+}
+
+@keyframes menuAnimation {
+
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
