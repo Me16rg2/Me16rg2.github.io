@@ -1,139 +1,79 @@
-// ==================================
-// MOHAMMED QASIM - PORTFOLIO SCRIPT
-// ==================================
 
 document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.getElementById("nav");
+  const menuBtn = document.getElementById("menuBtn");
+  const langBtn = document.getElementById("langBtn");
 
-    // MOBILE MENU
-    const nav = document.getElementById("nav");
-    const menuBtn = document.getElementById("menuBtn");
-
+  // Mobile navigation
+  if (menuBtn && nav) {
     menuBtn.addEventListener("click", () => {
-        nav.classList.toggle("active");
+      nav.classList.toggle("active");
+      menuBtn.setAttribute(
+        "aria-expanded",
+        nav.classList.contains("active")
+      );
     });
 
     nav.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            nav.classList.remove("active");
-        });
+      link.addEventListener("click", () => {
+        nav.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
     });
+  }
 
-    // CURRENT YEAR
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+  // Current year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-    // LANGUAGE SWITCHER
-    let language = "ar";
+  // Arabic / English
+  let language = "ar";
 
-    const langBtn = document.getElementById("langBtn");
-
+  if (langBtn) {
     langBtn.addEventListener("click", () => {
+      language = language === "ar" ? "en" : "ar";
 
-        language = language === "ar" ? "en" : "ar";
+      document.documentElement.lang = language;
+      document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
 
-        document.documentElement.lang = language;
-
-        document.documentElement.dir =
-            language === "ar" ? "rtl" : "ltr";
-
-        document.body.dir =
-            language === "ar" ? "rtl" : "ltr";
-
-        document.querySelectorAll("[data-ar][data-en]")
-            .forEach(element => {
-                element.innerHTML = element.dataset[language];
-            });
-
-        langBtn.textContent =
-            language === "ar" ? "EN" : "عربي";
-
-    });
-
-    // SCROLL REVEAL
-    const revealElements = document.querySelectorAll(
-        ".section-title, .about-panel, .service, .project, .contact"
-    );
-
-    revealElements.forEach(element => {
-        element.classList.add("reveal");
-    });
-
-    const observer = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                observer.unobserve(entry.target);
-
-            }
-
+      document.querySelectorAll("[data-ar][data-en]")
+        .forEach(element => {
+          element.innerHTML = element.dataset[language];
         });
 
-    }, {
-        threshold: 0.12
+      langBtn.textContent =
+        language === "ar" ? "EN" : "عربي";
     });
+  }
 
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
+  // Scroll reveal
+  const elements = document.querySelectorAll(
+    ".section-title, .about-panel, .service, .project, .contact, .cv-section"
+  );
 
-    // CLOSE MENU WITH ESCAPE
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-            nav.classList.remove("active");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.12 });
 
+    elements.forEach(element => {
+      element.classList.add("reveal");
+      observer.observe(element);
     });
+  } else {
+    elements.forEach(element => element.classList.add("visible"));
+  }
 
+  // Escape closes mobile menu
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav) {
+      nav.classList.remove("active");
+    }
+  });
 });
-/* SCROLL REVEAL EFFECT */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* SMOOTH HOVER EFFECT */
-
-.service,
-.project,
-.button,
-.header nav a {
-    transition: all .35s ease;
-}
-
-/* MOBILE MENU */
-
-@media(max-width:760px) {
-
-    .header nav.active {
-        display: flex;
-        animation: menuAnimation .3s ease;
-    }
-
-}
-
-@keyframes menuAnimation {
-
-    from {
-        opacity: 0;
-        transform: translateY(-12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
