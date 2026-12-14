@@ -1,17 +1,22 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.getElementById("nav");
   const menuBtn = document.getElementById("menuBtn");
   const langBtn = document.getElementById("langBtn");
+  const hero = document.querySelector(".hero");
+  const roleElement = document.querySelector(".hero h2");
 
-  // Mobile navigation
+  let language = document.documentElement.lang || "ar";
+  let typingTimer;
+  let typingIndex = 0;
+
+  // ==================================
+  // 1. MOBILE NAVIGATION
+  // ==================================
+
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", () => {
-      nav.classList.toggle("active");
-      menuBtn.setAttribute(
-        "aria-expanded",
-        nav.classList.contains("active")
-      );
+      const opened = nav.classList.toggle("active");
+      menuBtn.setAttribute("aria-expanded", String(opened));
     });
 
     nav.querySelectorAll("a").forEach(link => {
@@ -22,58 +27,306 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Current year
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Arabic / English
-  let language = "ar";
-
-  if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      language = language === "ar" ? "en" : "ar";
-
-      document.documentElement.lang = language;
-      document.documentElement.dir =
-        language === "ar" ? "rtl" : "ltr";
-
-      document.querySelectorAll("[data-ar][data-en]")
-        .forEach(element => {
-          element.innerHTML = element.dataset[language];
-        });
-
-      langBtn.textContent =
-        language === "ar" ? "EN" : "عربي";
-    });
-  }
-
-  // Scroll reveal
-  const elements = document.querySelectorAll(
-    ".section-title, .about-panel, .service, .project, .contact, .cv-section"
-  );
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    elements.forEach(element => {
-      element.classList.add("reveal");
-      observer.observe(element);
-    });
-  } else {
-    elements.forEach(element => element.classList.add("visible"));
-  }
-
-  // Escape closes mobile menu
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav) {
       nav.classList.remove("active");
     }
   });
+
+  // ==================================
+  // 2. LANGUAGE SWITCHING
+  // ==================================
+
+  function updateLanguage(lang) {
+    language = lang;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+      element.textContent = element.dataset[lang];
+    });
+
+    if (langBtn) {
+      langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+    }
+
+    startTyping();
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      updateLanguage(language === "ar" ? "en" : "ar");
+    });
+  }
+
+  // ==================================
+  // 3. TYPING ANIMATION
+  // ==================================
+
+  const roles = {
+    ar: [
+      "مهتم بالأمن السيبراني وتطوير الويب",
+      "مهتم بالشبكات والتقنيات الرقمية",
+      "شغوف بالبرمجة والتكنولوجيا"
+    ],
+    en: [
+      "Cybersecurity & Web Enthusiast",
+      "Networking & Technology Enthusiast",
+      "Passionate about Programming"
+    ]
+  };
+
+  function startTyping() {
+    if (!roleElement) return;
+
+    clearTimeout(typingTimer);
+    typingIndex = 0;
+
+    const words = roles[language];
+    let charIndex = 0;
+    let deleting = false;
+
+    function type() {
+      const current = words[typingIndex];
+
+      roleElement.textContent = current.substring(0, charIndex);
+
+      if (!deleting) {
+        charIndex++;
+
+        if (charIndex > current.length) {
+          deleting = true;
+          typingTimer = setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        charIndex--;
+
+        if (charIndex < 0) {
+          deleting = false;
+          typingIndex = (typingIndex + 1) % words.length;
+          charIndex = 0;
+        }
+      }
+
+      typingTimer = setTimeout(type, deleting ? 35 : 75);
+    }
+
+    type();
+  }
+
+  startTyping();
+
+  // ==================================
+  // 4. SCROLL REVEAL
+  // ==================================
+
+  const revealElements = document.querySelectorAll(
+    ".section-title, .about-panel, .stat-card, .service, " +
+    ".project, .timeline-item, .skill-card, .gallery-item, " +
+    ".values-panel, .contact, .cv-section"
+  );
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    });
+
+    revealElements.forEach(element => {
+      element.classList.add("reveal");
+      revealObserver.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+  }
+
+  // ==================================
+  // 5. ACTIVE NAVIGATION
+  // ==================================
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
+  );
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && nav) {
+          const id = entry.target.id;
+
+          nav.querySelectorAll("a").forEach(link => {
+            const active = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("active-link", active);
+          });
+        }
+      });
+    }, {
+      threshold: 0.35
+    });
+
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // ==================================
+  // 6. 3D CARD EFFECT
+  // ==================================
+
+  const cards = document.querySelectorAll(
+    ".service, .project, .skill-card, .stat-card"
+  );
+
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canHover && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cards.forEach(card => {
+      card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
+
+        card.style.transform =
+          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // ==================================
+  // 7. CYBER PARTICLE BACKGROUND
+  // ==================================
+
+  if (
+    hero &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "cyber-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+
+    hero.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationFrame;
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      const rect = hero.getBoundingClientRect();
+
+      width = rect.width;
+      height = rect.height;
+
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const count = Math.min(
+        65,
+        Math.max(20, Math.floor(width / 16))
+      );
+
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        size: Math.random() * 1.7 + 0.5
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(201,168,106,0.65)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const other = particles[j];
+          const dx = p.x - other.x;
+          const dy = p.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 105) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle =
+              `rgba(201,168,106,${0.12 * (1 - distance / 105)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      });
+
+      animationFrame = requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    drawParticles();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrame);
+      } else {
+        cancelAnimationFrame(animationFrame);
+        drawParticles();
+      }
+    });
+  }
+
+  // ==================================
+  // 8. CURRENT YEAR
+  // ==================================
+
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  // ==================================
+  // 9. IMAGE FALLBACK
+  // ==================================
+
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.classList.add("image-error");
+    });
+  });
+
 });
