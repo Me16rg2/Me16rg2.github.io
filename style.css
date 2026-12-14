@@ -883,4 +883,6 @@ footer > a:last-child {
         text-align: center;
     }
 }
-
+.visual-three {
+    background: radial-gradient(circle, #44316d, #0d1325 70%);
+}
