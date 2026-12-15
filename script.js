@@ -186,28 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".service, .project, .skill-card, .stat-card"
   );
 
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (canHover && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    cards.forEach(card => {
-      card.addEventListener("mousemove", event => {
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const rotateX = ((y / rect.height) - 0.5) * -5;
-        const rotateY = ((x / rect.width) - 0.5) * 5;
-
-        card.style.transform =
-          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
+  // Mouse-driven 3D card tilt disabled: cards retain their normal static layout.
 
   // ==================================
   // 7. CYBER PARTICLE BACKGROUND
@@ -352,11 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ambientWidth = 0;
     let ambientHeight = 0;
-    let pointerLight = null;
-    let pointerTargetX = window.innerWidth / 2;
-    let pointerTargetY = window.innerHeight / 2;
-    let pointerCurrentX = pointerTargetX;
-    let pointerCurrentY = pointerTargetY;
+    // Pointer-following effects are intentionally disabled.
 
     function resizeAmbient() {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -387,15 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       lastAmbientFrame = timestamp;
       ambientCtx.clearRect(0, 0, ambientWidth, ambientHeight);
-      pointerCurrentX += (pointerTargetX - pointerCurrentX) * .075;
-      pointerCurrentY += (pointerTargetY - pointerCurrentY) * .075;
-      if (pointerLight) {
-        pointerLight.style.setProperty("--pointer-x", pointerCurrentX + "px");
-        pointerLight.style.setProperty("--pointer-y", pointerCurrentY + "px");
-      }
-      document.body.style.setProperty("--grid-shift-x", ((pointerCurrentX / Math.max(1, ambientWidth) - .5) * 10).toFixed(1) + "px");
-      document.body.style.setProperty("--grid-shift-y", ((pointerCurrentY / Math.max(1, ambientHeight) - .5) * 10).toFixed(1) + "px");
-
+      // Ambient particles animate independently of pointer or mouse movement.
       ambientParticles.forEach((p, index) => {
         p.x += p.vx;
         p.y += p.vy;
@@ -447,26 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!document.hidden) drawAmbient(0);
     });
 
-    // Interactive ambient light: mouse, trackpad, and touch screens.
-    pointerLight = document.createElement("div");
-    pointerLight.className = "pointer-light";
-    pointerLight.setAttribute("aria-hidden", "true");
-    document.body.appendChild(pointerLight);
-
-    function movePointerLight(event) {
-      if (typeof event.clientX !== "number" || typeof event.clientY !== "number") return;
-      pointerTargetX = event.clientX;
-      pointerTargetY = event.clientY;
-      pointerLight.classList.add("pointer-light-active");
-    }
-
-    window.addEventListener("pointermove", movePointerLight, { passive: true });
-    window.addEventListener("pointerdown", movePointerLight, { passive: true });
-
-    // Hide only when a mouse leaves the page; touch users can reveal it again with a tap.
-    document.documentElement.addEventListener("pointerleave", event => {
-      if (event.pointerType === "mouse") pointerLight.classList.remove("pointer-light-active");
-    });
+    // No pointer-following ambient layer is created; the background remains decorative.
   }
 
 });
@@ -520,21 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const interactiveCards = document.querySelectorAll(".service, .project, .skill-card");
 
-  // Pointer-following blue/gold light works with mouse, stylus and touch.
-  interactiveCards.forEach(card => {
-    const moveSpot = event => {
-      const rect = card.getBoundingClientRect();
-      const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-      const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
-      card.style.setProperty("--spot-x", x + "px");
-      card.style.setProperty("--spot-y", y + "px");
-      card.classList.add("spot-active");
-    };
-    card.addEventListener("pointermove", moveSpot, { passive: true });
-    card.addEventListener("pointerdown", moveSpot, { passive: true });
-    card.addEventListener("pointerleave", () => card.classList.remove("spot-active"));
-    card.addEventListener("blur", () => card.classList.remove("spot-active"), true);
-  });
+  // Pointer-following card spotlights are disabled; cards keep their normal hover/focus styling.
 
   // Rich, bilingual project detail panels. All content is based on the portfolio entries.
   const projects = document.querySelectorAll(".projects .project");
