@@ -345,6 +345,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let ambientFrame = 0;
     let ambientWidth = 0;
     let ambientHeight = 0;
+    let pointerLight = null;
+    let pointerTargetX = window.innerWidth / 2;
+    let pointerTargetY = window.innerHeight / 2;
+    let pointerCurrentX = pointerTargetX;
+    let pointerCurrentY = pointerTargetY;
 
     function resizeAmbient() {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -356,13 +361,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ambientCanvas.style.height = ambientHeight + "px";
       ambientCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const amount = Math.min(64, Math.max(30, Math.floor(ambientWidth / 13)));
+      const amount = Math.min(58, Math.max(28, Math.floor(ambientWidth / 15)));
       ambientParticles = Array.from({ length: amount }, (_, index) => ({
         x: Math.random() * ambientWidth,
         y: Math.random() * ambientHeight,
-        vx: (Math.random() - .5) * .22,
-        vy: (Math.random() - .5) * .22,
-        radius: Math.random() * 1.75 + .85,
+        vx: (Math.random() - .5) * .34,
+        vy: (Math.random() - .5) * .34,
+        radius: Math.random() * 1.55 + .65,
         blue: index % 3 === 0,
         phase: Math.random() * Math.PI * 2
       }));
@@ -370,6 +375,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function drawAmbient() {
       ambientCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+      pointerCurrentX += (pointerTargetX - pointerCurrentX) * .075;
+      pointerCurrentY += (pointerTargetY - pointerCurrentY) * .075;
+      if (pointerLight) {
+        pointerLight.style.setProperty("--pointer-x", pointerCurrentX + "px");
+        pointerLight.style.setProperty("--pointer-y", pointerCurrentY + "px");
+      }
+      document.body.style.setProperty("--grid-shift-x", ((pointerCurrentX / Math.max(1, ambientWidth) - .5) * 10).toFixed(1) + "px");
+      document.body.style.setProperty("--grid-shift-y", ((pointerCurrentY / Math.max(1, ambientHeight) - .5) * 10).toFixed(1) + "px");
 
       ambientParticles.forEach((p, index) => {
         p.x += p.vx;
@@ -377,12 +390,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (p.x < -8 || p.x > ambientWidth + 8) p.vx *= -1;
         if (p.y < -8 || p.y > ambientHeight + 8) p.vy *= -1;
 
-        const pulse = .62 + Math.sin(Date.now() * .00115 + p.phase) * .22;
+        const pulse = .48 + (Math.sin(Date.now() * .00145 + p.phase) + 1) * .24;
         const color = p.blue ? "91,174,255" : "225,190,119";
 
         // Soft halo makes each particle visible without becoming visually noisy.
         ambientCtx.save();
-        ambientCtx.shadowBlur = p.blue ? 21 : 18;
+        ambientCtx.shadowBlur = p.blue ? 24 : 20;
         ambientCtx.shadowColor = `rgba(${color},.72)`;
         ambientCtx.beginPath();
         ambientCtx.arc(p.x, p.y, p.radius * 1.25, 0, Math.PI * 2);
@@ -395,8 +408,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distance = Math.hypot(dx, dy);
-          if (distance < 168) {
-            const alpha = .22 * (1 - distance / 168);
+          if (distance < 184) {
+            const alpha = .17 * (1 - distance / 184);
             const link = ambientCtx.createLinearGradient(p.x, p.y, q.x, q.y);
             link.addColorStop(0, `rgba(${color},${alpha})`);
             link.addColorStop(1, `rgba(${q.blue ? "91,174,255" : "225,190,119"},${alpha})`);
@@ -404,7 +417,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ambientCtx.moveTo(p.x, p.y);
             ambientCtx.lineTo(q.x, q.y);
             ambientCtx.strokeStyle = link;
-            ambientCtx.lineWidth = 1.05;
+            ambientCtx.lineWidth = .9;
             ambientCtx.stroke();
           }
         }
@@ -423,15 +436,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Interactive ambient light: mouse, trackpad, and touch screens.
-    const pointerLight = document.createElement("div");
+    pointerLight = document.createElement("div");
     pointerLight.className = "pointer-light";
     pointerLight.setAttribute("aria-hidden", "true");
     document.body.appendChild(pointerLight);
 
     function movePointerLight(event) {
       if (typeof event.clientX !== "number" || typeof event.clientY !== "number") return;
-      pointerLight.style.setProperty("--pointer-x", event.clientX + "px");
-      pointerLight.style.setProperty("--pointer-y", event.clientY + "px");
+      pointerTargetX = event.clientX;
+      pointerTargetY = event.clientY;
       pointerLight.classList.add("pointer-light-active");
     }
 
