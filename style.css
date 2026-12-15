@@ -1950,3 +1950,76 @@ body::after {
 @media (hover: none), (pointer: coarse) {
     .pointer-light { display: block !important; }
 }
+
+
+/* PREMIUM ATMOSPHERE PASS — stronger geometric grid and layered light */
+body::after {
+  z-index: 5 !important;
+  opacity: .14 !important;
+  mix-blend-mode: screen;
+  background-image:
+    linear-gradient(rgba(103,164,255,.17) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103,164,255,.17) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(201,168,106,.055) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 128px 128px;
+  animation: gridDrift 30s linear infinite !important;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, rgba(0,0,0,.82) 68%, transparent 100%);
+}
+.ambient-canvas {
+  z-index: 6 !important;
+  opacity: .52 !important;
+  mix-blend-mode: screen;
+}
+.pointer-light {
+  z-index: 7 !important;
+  background: radial-gradient(
+    390px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(68,151,255,.22),
+    rgba(201,168,106,.105) 35%,
+    rgba(68,151,255,.035) 58%,
+    transparent 76%
+  ) !important;
+  transition: opacity .28s ease !important;
+}
+.pointer-light-active { opacity: 1 !important; }
+
+.portrait-frame {
+  filter: drop-shadow(0 0 18px rgba(73,160,255,.15))
+          drop-shadow(0 0 28px rgba(201,168,106,.10));
+}
+.portrait-frame::before {
+  box-shadow: 0 0 16px rgba(77,174,255,.30), inset 0 0 14px rgba(77,174,255,.08);
+}
+.portrait-frame::after {
+  box-shadow: 0 0 18px rgba(201,168,106,.25), inset 0 0 12px rgba(201,168,106,.07);
+}
+.portrait {
+  box-shadow: 0 0 0 1px rgba(201,168,106,.24),
+              0 0 24px rgba(71,157,255,.22),
+              0 0 42px rgba(201,168,106,.12) !important;
+}
+
+@media (max-width: 600px) {
+  body::after {
+    opacity: .20 !important;
+    background-size: 48px 48px, 48px 48px, 96px 96px;
+    animation-duration: 26s !important;
+  }
+  .ambient-canvas { opacity: .40 !important; }
+  .pointer-light {
+    display: block !important;
+    background: radial-gradient(
+      250px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+      rgba(68,151,255,.27),
+      rgba(201,168,106,.13) 39%,
+      transparent 76%
+    ) !important;
+  }
+  .portrait-frame {
+    filter: drop-shadow(0 0 20px rgba(73,160,255,.22))
+            drop-shadow(0 0 30px rgba(201,168,106,.15));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: gridDrift 30s linear infinite !important; }
+}
