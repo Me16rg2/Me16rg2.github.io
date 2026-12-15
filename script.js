@@ -501,3 +501,115 @@ document.addEventListener("DOMContentLoaded", () => {
     updateProgress();
   
 })();
+
+
+/* === PREMIUM INTERACTION PASS === */
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const interactiveCards = document.querySelectorAll(".service, .project, .skill-card");
+
+  // Pointer-following blue/gold light works with mouse, stylus and touch.
+  interactiveCards.forEach(card => {
+    const moveSpot = event => {
+      const rect = card.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+      card.style.setProperty("--spot-x", x + "px");
+      card.style.setProperty("--spot-y", y + "px");
+      card.classList.add("spot-active");
+    };
+    card.addEventListener("pointermove", moveSpot, { passive: true });
+    card.addEventListener("pointerdown", moveSpot, { passive: true });
+    card.addEventListener("pointerleave", () => card.classList.remove("spot-active"));
+    card.addEventListener("blur", () => card.classList.remove("spot-active"), true);
+  });
+
+  // Open an accessible detail panel using the real title and description on each project card.
+  const projects = document.querySelectorAll(".projects .project");
+  if (projects.length) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "project-detail-dialog";
+    dialog.setAttribute("aria-labelledby", "project-detail-title");
+    document.body.appendChild(dialog);
+
+    const closeDialog = () => {
+      if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    };
+
+    projects.forEach((card, index) => {
+      const title = card.querySelector(".project-caption h3");
+      const description = card.querySelector(".project-caption p");
+      const category = card.querySelector(".project-caption label");
+      if (!title || !description) return;
+
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", "View project details: " + title.textContent.trim());
+
+      const openDetails = () => {
+        const safeTitle = title.textContent.trim();
+        const safeDescription = description.textContent.trim();
+        const safeCategory = category ? category.textContent.trim() : "PROJECT";
+        dialog.replaceChildren();
+
+        const kicker = document.createElement("small");
+        kicker.className = "detail-kicker";
+        kicker.textContent = "PROJECT / " + String(index + 1).padStart(2, "0") + " — " + safeCategory;
+
+        const heading = document.createElement("h2");
+        heading.id = "project-detail-title";
+        heading.textContent = safeTitle;
+
+        const body = document.createElement("p");
+        body.textContent = safeDescription;
+
+        const note = document.createElement("p");
+        note.textContent = "This portfolio entry presents an academic project or practical learning exercise.";
+
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "detail-close";
+        close.textContent = language === "ar" ? "إغلاق" : "Close";
+        close.addEventListener("click", closeDialog);
+
+        dialog.append(kicker, heading, body, note, close);
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      };
+
+      card.addEventListener("click", openDetails);
+      card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openDetails();
+        }
+      });
+    });
+
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener("close", () => {
+      const active = document.activeElement;
+      if (active && active.classList.contains("detail-close")) {
+        const card = active.closest(".project");
+        if (card) card.focus();
+      }
+    });
+  }
+
+  // Keep anchor navigation smooth without overriding reduced-motion preferences.
+  if (!reducedMotion) {
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", event => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", link.getAttribute("href"));
+      });
+    });
+  }
+})();
