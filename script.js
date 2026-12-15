@@ -570,7 +570,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const close = document.createElement("button");
         close.type = "button";
         close.className = "detail-close";
-        close.textContent = language === "ar" ? "إغلاق" : "Close";
+        close.textContent = document.documentElement.lang === "ar" ? "إغلاق" : "Close";
         close.addEventListener("click", closeDialog);
 
         dialog.append(kicker, heading, body, note, close);
