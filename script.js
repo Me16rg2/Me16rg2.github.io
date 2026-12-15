@@ -330,3 +330,70 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* =====================================
+   PREMIUM INTERACTIVE EFFECTS
+===================================== */
+
+(() => {
+    const style = document.createElement("style");
+
+    style.textContent = `
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a86a, #63cfff);
+            z-index: 99999;
+            box-shadow: 0 0 12px rgba(201,168,106,.6);
+            pointer-events: none;
+        }
+
+        header {
+            transition: padding .3s ease, background .3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(7,9,14,.94);
+            backdrop-filter: blur(14px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            header {
+                transition: none;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    const progress = document.createElement("div");
+    progress.id = "scroll-progress";
+    document.body.appendChild(progress);
+
+    function updateEffects() {
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const percentage = scrollable > 0
+            ? (window.scrollY / scrollable) * 100
+            : 0;
+
+        progress.style.width = percentage + "%";
+
+        const header = document.querySelector("header");
+
+        if (header) {
+            header.classList.toggle("scrolled", window.scrollY > 50);
+        }
+    }
+
+    window.addEventListener("scroll", updateEffects, {
+        passive: true
+    });
+
+    updateEffects();
+})();
+
