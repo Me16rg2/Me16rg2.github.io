@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261215-sec1">
+<link rel="stylesheet" href="style.css?v=20261215-phase2">
 </head>
 
 <body>
@@ -35,6 +35,8 @@
     <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
     <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
     <a href="#projects" data-ar="مشاريعي" data-en="Projects">مشاريعي</a>
+    <a href="#security-dashboard" data-ar="لوحة الأمان" data-en="Security">لوحة الأمان</a>
+    <a href="#operations" data-ar="المختبرات" data-en="Labs">المختبرات</a>
     <a href="#experience" data-ar="خبراتي" data-en="Experience">خبراتي</a>
     <a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
     <a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
@@ -434,6 +436,118 @@
   </div>
 </section>
 
+
+<!-- SECURITY DASHBOARD -->
+<section class="section security-dashboard" id="security-dashboard">
+  <div class="section-title">
+    <small>05 / SECURITY DASHBOARD</small>
+    <h2 data-ar="مركز الحالة الأمنية" data-en="SECURITY STATUS CENTER">مركز الحالة الأمنية</h2>
+  </div>
+  <div class="dashboard-intro">
+    <span class="dashboard-live-dot"></span>
+    <p data-ar="مؤشرات مباشرة من اتصال المتصفح وموارد الصفحة. لا تمثل هذه اللوحة فحص اختراق أو مراقبة خادمية." data-en="Live indicators from this browser session and page resources. This is not a penetration test or server-side monitoring.">مؤشرات مباشرة من اتصال المتصفح وموارد الصفحة. لا تمثل هذه اللوحة فحص اختراق أو مراقبة خادمية.</p>
+  </div>
+  <div class="security-metrics">
+    <article class="security-metric">
+      <span class="metric-icon">⛨</span>
+      <small data-ar="اتصال الموقع" data-en="CONNECTION">اتصال الموقع</small>
+      <strong id="metric-https">Checking…</strong>
+      <span id="metric-https-note" class="metric-note">—</span>
+    </article>
+    <article class="security-metric">
+      <span class="metric-icon">⌑</span>
+      <small data-ar="سياسة المحتوى" data-en="CONTENT POLICY">سياسة المحتوى</small>
+      <strong id="metric-csp">Checking…</strong>
+      <span id="metric-csp-note" class="metric-note">—</span>
+    </article>
+    <article class="security-metric">
+      <span class="metric-icon">◈</span>
+      <small data-ar="الاستضافة" data-en="HOSTING">الاستضافة</small>
+      <strong id="metric-host">Checking…</strong>
+      <span id="metric-host-note" class="metric-note">—</span>
+    </article>
+    <article class="security-metric">
+      <span class="metric-icon">↗</span>
+      <small data-ar="زمن تحميل الصفحة" data-en="PAGE LOAD">زمن تحميل الصفحة</small>
+      <strong id="metric-load">Measuring…</strong>
+      <span id="metric-load-note" class="metric-note">—</span>
+    </article>
+  </div>
+  <div class="dashboard-footer">
+    <span data-ar="آخر تحديث لهذه اللوحة" data-en="DASHBOARD UPDATED">آخر تحديث لهذه اللوحة</span>
+    <time id="dashboard-updated">—</time>
+  </div>
+</section>
+
+<!-- SECURITY OPERATIONS -->
+<section class="section operations-section" id="operations">
+  <div class="section-title">
+    <small>06 / SECURITY OPERATIONS</small>
+    <h2 data-ar="مختبرات الأمن السيبراني" data-en="SECURITY OPERATIONS LABS">مختبرات الأمن السيبراني</h2>
+  </div>
+  <p class="operations-lead" data-ar="مساحة لعرض مسارات التدريب والتجارب الأكاديمية في الشبكات والأمن السيبراني، مع توثيق النتائج عند توفرها." data-en="A space for documenting cybersecurity learning paths and academic network labs, with results added when available.">مساحة لعرض مسارات التدريب والتجارب الأكاديمية في الشبكات والأمن السيبراني، مع توثيق النتائج عند توفرها.</p>
+  <div class="operations-grid">
+    <article class="operation-card">
+      <span class="operation-index">LAB / 01</span>
+      <div class="operation-symbol">⌘</div>
+      <h3>Kali Linux & Linux</h3>
+      <p data-ar="بيئات تدريب لينكس، أوامر النظام، وإعداد مختبرات آمنة للتعلم." data-en="Linux environments, command-line practice and safe lab setup.">بيئات تدريب لينكس، أوامر النظام، وإعداد مختبرات آمنة للتعلم.</p>
+      <div class="operation-tags"><span>Kali Linux</span><span>WSL</span><span>CLI</span></div>
+      <span class="operation-status" data-ar="مسار تدريبي" data-en="LEARNING TRACK">مسار تدريبي</span>
+    </article>
+    <article class="operation-card">
+      <span class="operation-index">LAB / 02</span>
+      <div class="operation-symbol">◈</div>
+      <h3>Network Analysis</h3>
+      <p data-ar="تحليل ترويسات IPv4 ومفاهيم TCP/IP والتوجيه باستخدام مختبرات تعليمية." data-en="IPv4 header analysis, TCP/IP concepts and routing in educational labs.">تحليل ترويسات IPv4 ومفاهيم TCP/IP والتوجيه باستخدام مختبرات تعليمية.</p>
+      <div class="operation-tags"><span>IPv4</span><span>RIP</span><span>Packet Tracer</span></div>
+      <span class="operation-status" data-ar="مختبر أكاديمي" data-en="ACADEMIC LAB">مختبر أكاديمي</span>
+    </article>
+    <article class="operation-card">
+      <span class="operation-index">LAB / 03</span>
+      <div class="operation-symbol">⌬</div>
+      <h3>CTF & Web Security</h3>
+      <p data-ar="مسار للتدرب على تحديات CTF ومفاهيم أمن تطبيقات الويب ضمن بيئات مصرح بها." data-en="A learning path for CTF challenges and web security concepts in authorized environments.">مسار للتدرب على تحديات CTF ومفاهيم أمن تطبيقات الويب ضمن بيئات مصرح بها.</p>
+      <div class="operation-tags"><span>CTF</span><span>OWASP</span><span>Web Labs</span></div>
+      <span class="operation-status" data-ar="تدريب عملي" data-en="PRACTICE TRACK">تدريب عملي</span>
+    </article>
+  </div>
+  <p class="operations-disclaimer" data-ar="ملاحظة: هذه مسارات ومختبرات تعليمية؛ لن تُعرض نتائج أو شهادات أو اختبارات غير منفذة فعلياً." data-en="Note: These are learning tracks and labs. No unperformed tests, results or certifications are claimed.">ملاحظة: هذه مسارات ومختبرات تعليمية؛ لن تُعرض نتائج أو شهادات أو اختبارات غير منفذة فعلياً.</p>
+</section>
+
+<!-- PREMIUM IDENTITY -->
+<section class="section identity-section" id="identity">
+  <div class="section-title">
+    <small>07 / PREMIUM IDENTITY</small>
+    <h2 data-ar="هوية MQ الرقمية" data-en="THE MQ DIGITAL IDENTITY">هوية MQ الرقمية</h2>
+  </div>
+  <div class="identity-panel">
+    <div class="identity-emblem"><span>MQ</span><i></i></div>
+    <div class="identity-copy">
+      <span class="identity-kicker">MOHAMMED QASIM / DIGITAL PORTFOLIO</span>
+      <h3>Security. Engineering. Creativity.</h3>
+      <p data-ar="هوية رقمية تجمع الدقة التقنية مع تصميم هادئ وفخم، وتعرض المشاريع والمهارات بوضوح دون مبالغة في الإنجازات." data-en="A digital identity combining technical precision with a refined visual language, presenting projects and skills clearly without overstating achievements.">هوية رقمية تجمع الدقة التقنية مع تصميم هادئ وفخم، وتعرض المشاريع والمهارات بوضوح دون مبالغة في الإنجازات.</p>
+      <div class="identity-pills"><span>CYBERSECURITY</span><span>NETWORKING</span><span>WEB ENGINEERING</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE ENGINEERING -->
+<section class="section performance-section" id="performance">
+  <div class="section-title">
+    <small>08 / PERFORMANCE ENGINEERING</small>
+    <h2 data-ar="هندسة الأداء" data-en="PERFORMANCE ENGINEERING">هندسة الأداء</h2>
+  </div>
+  <p class="operations-lead" data-ar="قياسات أداء الصفحة في جلسة التصفح الحالية. قد تختلف النتائج حسب الجهاز والشبكة والمتصفح." data-en="Page performance measurements for the current browsing session. Results vary by device, network and browser.">قياسات أداء الصفحة في جلسة التصفح الحالية. قد تختلف النتائج حسب الجهاز والشبكة والمتصفح.</p>
+  <div class="performance-grid">
+    <article class="performance-card"><small>LCP</small><strong id="metric-lcp">Waiting…</strong><span data-ar="أكبر عنصر مرئي" data-en="Largest Contentful Paint">أكبر عنصر مرئي</span></article>
+    <article class="performance-card"><small>CLS</small><strong id="metric-cls">Waiting…</strong><span data-ar="ثبات التخطيط" data-en="Cumulative Layout Shift">ثبات التخطيط</span></article>
+    <article class="performance-card"><small>INP</small><strong id="metric-inp">Waiting…</strong><span data-ar="استجابة التفاعل" data-en="Interaction to Next Paint">استجابة التفاعل</span></article>
+    <article class="performance-card"><small>LOAD</small><strong id="metric-total">Measuring…</strong><span data-ar="اكتمال تحميل الصفحة" data-en="Page load duration">اكتمال تحميل الصفحة</span></article>
+  </div>
+  <p class="performance-note" data-ar="تُعرض مؤشرات LCP وCLS وINP عند توفر قياسها في المتصفح؛ عدم ظهور قيمة لا يعني نجاح الاختبار أو فشله." data-en="LCP, CLS and INP appear when the browser provides measurements. An unavailable value is not a pass or fail result.">تُعرض مؤشرات LCP وCLS وINP عند توفر قياسها في المتصفح؛ عدم ظهور قيمة لا يعني نجاح الاختبار أو فشله.</p>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <small>09 / GET IN TOUCH</small>
@@ -498,6 +612,6 @@
   </a>
 </footer>
 
-<script src="script.js?v=20261215-sec1"></script>
+<script src="script.js?v=20261215-phase2"></script>
 </body>
 </html>
