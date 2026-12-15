@@ -2871,3 +2871,37 @@ body {
     border-radius: 23px !important;
   }
 }
+
+
+/* DISABLE ALL MOUSE / POINTER-FOLLOWING VISUAL EFFECTS */
+.pointer-light {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.service::before,
+.project::before,
+.skill-card::before {
+  background: none !important;
+}
+
+.service.spot-active::before,
+.project.spot-active::before,
+.skill-card.spot-active::before,
+.project.spot-active .project-visual::after {
+  opacity: 0 !important;
+}
+
+.service,
+.project,
+.skill-card,
+.stat-card {
+  transform: none !important;
+  transition: border-color .25s ease, box-shadow .25s ease !important;
+}
+
+body::after {
+  background-position: 0 0, 0 0, 0 0 !important;
+  transition: none !important;
+}
