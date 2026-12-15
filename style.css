@@ -2905,3 +2905,37 @@ body::after {
   background-position: 0 0, 0 0, 0 0 !important;
   transition: none !important;
 }
+
+
+/* ENHANCED STATIC-PARALLAX-FREE CYBER BACKGROUND */
+.ambient-canvas {
+  opacity: .82 !important;
+  filter: saturate(1.18) brightness(1.12);
+}
+
+body::after {
+  opacity: .19 !important;
+  background-image:
+    linear-gradient(rgba(105,166,255,.23) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(105,166,255,.23) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(218,184,117,.075) 1px, transparent 1px) !important;
+  background-size: 58px 58px, 58px 58px, 116px 116px !important;
+  background-position: 0 0 !important;
+  animation: gridDrift 42s linear infinite !important;
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 24%, rgba(0,0,0,.88) 72%, transparent 100%);
+}
+
+@media (max-width: 600px) {
+  .ambient-canvas {
+    opacity: .78 !important;
+    filter: saturate(1.2) brightness(1.1);
+  }
+  body::after {
+    opacity: .21 !important;
+    background-size: 48px 48px, 48px 48px, 96px 96px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none !important; }
+}
