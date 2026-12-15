@@ -1769,3 +1769,47 @@ section {
         animation: none !important;
     }
 }
+
+
+/* REFINED PORTRAIT MOTION: SMALLER DIAMONDS, SLOWER ORBITS */
+@media (min-width: 601px) {
+    .portrait-frame {
+        width: 158px;
+        height: 158px;
+    }
+}
+
+.portrait-frame::before {
+    inset: -12px;
+    animation: diamondOrbit 26s linear infinite;
+    box-shadow: 0 0 18px rgba(65,174,255,.30);
+}
+
+.portrait-frame::after {
+    inset: -19px;
+    animation: diamondOrbitReverse 34s linear infinite;
+    box-shadow: 0 0 19px rgba(201,168,106,.22);
+}
+
+.portrait-frame .portrait-glow {
+    inset: -5px;
+    animation-duration: 25s;
+    box-shadow: 0 0 13px rgba(201,168,106,.17);
+}
+
+.portrait-frame .portrait-glow::before {
+    inset: -13px;
+    animation-duration: 32s;
+    box-shadow: 0 0 22px rgba(99,140,255,.16), inset 0 0 16px rgba(99,140,255,.04);
+}
+
+@media (max-width: 600px) {
+    .portrait-frame {
+        width: 132px;
+        height: 132px;
+    }
+    .portrait-frame::before { inset: -10px; }
+    .portrait-frame::after { inset: -16px; }
+    .portrait-frame .portrait-glow::before { inset: -11px; }
+}
+
