@@ -1723,3 +1723,49 @@ section {
     transition: opacity .35s ease;
     will-change: left, top;
 }
+
+
+/* PREMIUM PORTRAIT: CONTINUOUS DIAMOND SHADOW */
+.portrait-frame .portrait-glow {
+    inset: -8px;
+    border: 1px solid rgba(201,168,106,.85);
+    border-radius: 3px;
+    animation: portraitGoldOrbit 16s linear infinite;
+    box-shadow: 0 0 18px rgba(201,168,106,.22);
+    pointer-events: none;
+}
+
+.portrait-frame .portrait-glow::before {
+    content: "";
+    position: absolute;
+    inset: -17px;
+    border: 1px solid rgba(99,140,255,.55);
+    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(99,140,255,.13), rgba(99,140,255,.015) 60%, transparent);
+    box-shadow: 0 0 30px rgba(99,140,255,.2), inset 0 0 22px rgba(99,140,255,.06);
+    transform: rotate(45deg);
+    animation: portraitShadowOrbit 22s linear infinite reverse;
+}
+
+@keyframes portraitGoldOrbit {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(405deg); }
+}
+
+@keyframes portraitShadowOrbit {
+    from { transform: rotate(0deg) scale(.98); }
+    to { transform: rotate(360deg) scale(1.02); }
+}
+
+@media (max-width: 600px) {
+    .portrait-frame .portrait-glow::before {
+        inset: -13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait-frame .portrait-glow,
+    .portrait-frame .portrait-glow::before {
+        animation: none !important;
+    }
+}
