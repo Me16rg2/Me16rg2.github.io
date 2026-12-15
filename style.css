@@ -1359,3 +1359,43 @@ section {
         transition: none !important;
     }
 }
+
+/* =====================================
+   CINEMATIC GOLD NAME EFFECT
+===================================== */
+
+.hero h1 {
+    background: linear-gradient(
+        110deg,
+        #c9a86a 0%,
+        #fff2c2 25%,
+        #c9a86a 50%,
+        #f5df9b 75%,
+        #c9a86a 100%
+    );
+
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: goldShimmer 6s linear infinite;
+
+    transition: filter 0.4s ease;
+}
+
+.hero h1:hover {
+    filter: drop-shadow(0 0 15px rgba(201,168,106,.5));
+}
+
+@keyframes goldShimmer {
+    to {
+        background-position: 250% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero h1 {
+        animation: none;
+    }
+}
