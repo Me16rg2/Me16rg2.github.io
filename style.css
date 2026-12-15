@@ -2341,3 +2341,19 @@ section[id] { scroll-margin-top: 92px; }
   html { scroll-behavior: auto; }
   .project-visual::after { transition: none; }
 }
+
+
+/* iOS Safari bidi hardening for the project detail modal */
+.project-detail-dialog .detail-kicker,
+.project-detail-dialog h2,
+.project-detail-dialog p {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+  writing-mode: horizontal-tb !important;
+}
+.project-detail-dialog h2 { text-align: center !important; }
+.project-detail-dialog .detail-close {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
