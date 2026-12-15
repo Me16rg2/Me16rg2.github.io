@@ -1921,3 +1921,32 @@ body::after {
     .ambient-canvas { opacity: .28; }
     body::after { opacity: .075; animation: gridDrift 48s linear infinite !important; }
 }
+
+
+/* MOBILE GRID + TOUCH-RESPONSIVE LIGHT */
+@media (max-width: 600px) {
+    body::after {
+        opacity: .145 !important;
+        background-size: 48px 48px !important;
+        background-image:
+            linear-gradient(rgba(110,165,255,.19) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(110,165,255,.19) 1px, transparent 1px) !important;
+        animation: gridDrift 32s linear infinite !important;
+    }
+    .pointer-light {
+        display: block !important;
+        z-index: 2 !important;
+        opacity: 0;
+        background: radial-gradient(
+            230px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+            rgba(65,145,255,.24),
+            rgba(201,168,106,.10) 42%,
+            transparent 74%
+        ) !important;
+        transition: opacity .22s ease !important;
+    }
+    .pointer-light-active { opacity: 1 !important; }
+}
+@media (hover: none), (pointer: coarse) {
+    .pointer-light { display: block !important; }
+}
