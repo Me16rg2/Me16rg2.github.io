@@ -1190,3 +1190,111 @@ html[dir="ltr"] .section-title h2::after {
     display: none;
   }
 }
+
+/* =====================================
+   PREMIUM CYBER ANIMATIONS
+   MOHAMMED QASIM PORTFOLIO
+===================================== */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animated background glow */
+body {
+    background-image:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(56, 140, 255, 0.07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(201, 168, 106, 0.06),
+            transparent 35%
+        );
+}
+
+/* Premium card transitions */
+.service,
+.project,
+.skill-card,
+.stat-card {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* Card hover effect */
+.service:hover,
+.project:hover,
+.skill-card:hover,
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201, 168, 106, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Gold animated buttons */
+button,
+.btn,
+a.btn {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+a.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201, 168, 106, 0.22);
+}
+
+/* Navigation hover */
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #c9a86a;
+}
+
+/* Image hover */
+img {
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+img:hover {
+    filter: brightness(1.06);
+}
+
+/* Section reveal animation */
+section {
+    animation: cyberFadeIn 0.8s ease both;
+}
+
+@keyframes cyberFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
