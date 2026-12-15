@@ -325,7 +325,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("img").forEach(img => {
     img.addEventListener("error", () => {
       img.classList.add("image-error");
-    });
+      if (img.classList.contains("portrait")) {
+        img.hidden = true;
+        const fallback = document.getElementById("portraitFallback");
+        if (fallback) fallback.style.display = "grid";
+      }
+    }, { once: true });
   });
 
 
@@ -343,6 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const ambientCtx = ambientCanvas.getContext("2d");
     let ambientParticles = [];
     let ambientFrame = 0;
+    let lastAmbientFrame = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ambientWidth = 0;
     let ambientHeight = 0;
     let pointerLight = null;
@@ -361,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ambientCanvas.style.height = ambientHeight + "px";
       ambientCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const amount = Math.min(58, Math.max(28, Math.floor(ambientWidth / 15)));
+      const amount = reducedMotion ? 18 : Math.min(38, Math.max(18, Math.floor(ambientWidth / 24)));
       ambientParticles = Array.from({ length: amount }, (_, index) => ({
         x: Math.random() * ambientWidth,
         y: Math.random() * ambientHeight,
@@ -373,7 +380,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }));
     }
 
-    function drawAmbient() {
+    function drawAmbient(timestamp = 0) {
+      if (!reducedMotion && timestamp - lastAmbientFrame < 33) {
+        ambientFrame = requestAnimationFrame(drawAmbient);
+        return;
+      }
+      lastAmbientFrame = timestamp;
       ambientCtx.clearRect(0, 0, ambientWidth, ambientHeight);
       pointerCurrentX += (pointerTargetX - pointerCurrentX) * .075;
       pointerCurrentY += (pointerTargetY - pointerCurrentY) * .075;
@@ -423,16 +435,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      ambientFrame = requestAnimationFrame(drawAmbient);
+      if (!reducedMotion) ambientFrame = requestAnimationFrame(drawAmbient);
     }
 
     resizeAmbient();
-    drawAmbient();
+    drawAmbient(0);
     window.addEventListener("resize", resizeAmbient, { passive: true });
 
     document.addEventListener("visibilitychange", () => {
       cancelAnimationFrame(ambientFrame);
-      if (!document.hidden) drawAmbient();
+      if (!document.hidden) drawAmbient(0);
     });
 
     // Interactive ambient light: mouse, trackpad, and touch screens.
