@@ -752,3 +752,76 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 })();
+
+
+/* PHASE 2 — honest browser-side security and performance telemetry */
+document.addEventListener("DOMContentLoaded", () => {
+  const lang = () => document.documentElement.lang === "ar";
+  const setMetric = (id, value, noteId, note, state) => {
+    const valueNode = document.getElementById(id);
+    const noteNode = document.getElementById(noteId);
+    if (valueNode) {
+      valueNode.textContent = value;
+      valueNode.classList.toggle("metric-good", state === "good");
+      valueNode.classList.toggle("metric-warn", state === "warn");
+    }
+    if (noteNode) noteNode.textContent = note;
+  };
+  const https = location.protocol === "https:";
+  setMetric("metric-https", https ? "HTTPS ON" : "NOT HTTPS", "metric-https-note",
+    https ? "Encrypted browser connection" : "Connection is not encrypted", https ? "good" : "warn");
+  const cspMeta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  setMetric("metric-csp", cspMeta ? "META CSP" : "NOT FOUND", "metric-csp-note",
+    cspMeta ? "Browser policy declared in page" : "No meta CSP detected", cspMeta ? "good" : "warn");
+  const githubPages = location.hostname.endsWith("github.io");
+  setMetric("metric-host", githubPages ? "GITHUB PAGES" : location.hostname, "metric-host-note",
+    githubPages ? "Static site hosting" : "Current host", "good");
+  const navEntry = performance.getEntriesByType("navigation")[0];
+  if (navEntry) {
+    const loadMs = Math.round(navEntry.loadEventEnd || navEntry.domContentLoadedEventEnd || 0);
+    setMetric("metric-load", loadMs ? loadMs + " ms" : "—", "metric-load-note",
+      "Measured in this browser session", loadMs && loadMs < 2500 ? "good" : "warn");
+    setMetric("metric-total", loadMs ? loadMs + " ms" : "—", null, "", loadMs && loadMs < 2500 ? "good" : "warn");
+  }
+  const updated = document.getElementById("dashboard-updated");
+  if (updated) updated.textContent = new Intl.DateTimeFormat(lang() ? "ar-IQ" : "en-GB", {
+    dateStyle: "medium", timeStyle: "short"
+  }).format(new Date());
+
+  const paintObserver = (type, callback) => {
+    if (!("PerformanceObserver" in window)) return;
+    try {
+      const observer = new PerformanceObserver(list => {
+        const entries = list.getEntries();
+        if (entries.length) callback(entries);
+      });
+      observer.observe({ type, buffered: true });
+    } catch (_) { /* Metric not supported by this browser. */ }
+  };
+  paintObserver("largest-contentful-paint", entries => {
+    const last = entries[entries.length - 1];
+    const ms = Math.round(last.startTime);
+    setMetric("metric-lcp", (ms / 1000).toFixed(2) + " s", null, "", ms <= 2500 ? "good" : "warn");
+  });
+  let clsValue = 0;
+  paintObserver("layout-shift", entries => {
+    entries.forEach(entry => { if (!entry.hadRecentInput) clsValue += entry.value; });
+    setMetric("metric-cls", clsValue.toFixed(3), null, "", clsValue <= .1 ? "good" : "warn");
+  });
+  let inpValue = 0;
+  paintObserver("event", entries => {
+    entries.forEach(entry => {
+      if (entry.interactionId && entry.duration > inpValue) inpValue = entry.duration;
+    });
+    if (inpValue) setMetric("metric-inp", Math.round(inpValue) + " ms", null, "", inpValue <= 200 ? "good" : "warn");
+  });
+  window.addEventListener("load", () => {
+    const entry = performance.getEntriesByType("navigation")[0];
+    if (!entry) return;
+    const ms = Math.round(entry.loadEventEnd || entry.duration);
+    if (ms) {
+      setMetric("metric-load", ms + " ms", "metric-load-note", "Measured in this browser session", ms < 2500 ? "good" : "warn");
+      setMetric("metric-total", ms + " ms", null, "", ms < 2500 ? "good" : "warn");
+    }
+  }, { once: true });
+});
