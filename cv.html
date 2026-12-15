@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; upgrade-insecure-requests">
 
 <title>MOHAMMED QASIM | Professional CV</title>
 
@@ -124,6 +126,8 @@ body.ar {
     direction: rtl;
 }
 
+#educationText { white-space: pre-line; }
+
 body.ar ul {
     padding-right: 24px;
     padding-left: 0;
@@ -182,7 +186,7 @@ body.ar ul {
 
 <header>
     <div class="logo">MQ | PORTFOLIO</div>
-    <button onclick="changeLang()">AR / EN</button>
+    <button id="languageToggle" type="button">AR / EN</button>
 </header>
 
 <main>
@@ -201,11 +205,11 @@ body.ar ul {
 
     <div class="actions">
 
-        <button onclick="window.print()" id="download">
+        <button id="download" type="button">
             Download CV / PDF
         </button>
 
-        <a class="btn" href="index.html" id="home">
+        <a class="btn" href="index.html" id="home" rel="noopener">
             Back to Website
         </a>
 
@@ -331,166 +335,7 @@ body.ar ul {
     © 2026 MOHAMMED QASIM | All Rights Reserved
 </footer>
 
-<script>
-
-let arabic = false;
-
-function changeLang() {
-
-    arabic = !arabic;
-
-    document.body.classList.toggle("ar", arabic);
-
-    document.documentElement.lang =
-        arabic ? "ar" : "en";
-
-    document.documentElement.dir =
-        arabic ? "rtl" : "ltr";
-
-    const translations = {
-
-        role: [
-            "Cybersecurity Enthusiast | Penetration Testing",
-            "مهتم بالأمن السيبراني | اختبار الاختراق"
-        ],
-
-        location: [
-            "Karbala, Iraq",
-            "كربلاء، العراق"
-        ],
-
-        download: [
-            "Download CV / PDF",
-            "تحميل السيرة الذاتية PDF"
-        ],
-
-        home: [
-            "Back to Website",
-            "العودة إلى الموقع"
-        ],
-
-        aboutTitle: [
-            "Professional Profile",
-            "النبذة المهنية"
-        ],
-
-        aboutText: [
-            "Cybersecurity enthusiast with a strong interest in penetration testing, network security, Linux systems and web development. Interested in practical security labs, ethical hacking methodologies and continuous technical development. Focused on building knowledge and developing secure digital solutions.",
-            "مهتم بالأمن السيبراني مع اهتمام خاص باختبار الاختراق وأمن الشبكات وأنظمة لينكس وتطوير الويب. أسعى إلى تطوير مهاراتي من خلال المختبرات الأمنية والتطبيقات العملية ومنهجيات الاختبار الأخلاقي، مع التركيز على بناء المعرفة وتطوير الحلول الرقمية الآمنة."
-        ],
-
-        skillsTitle: [
-            "Technical Skills",
-            "المهارات التقنية"
-        ],
-
-        projectsTitle: [
-            "Practical Projects",
-            "المشاريع العملية"
-        ],
-
-        educationTitle: [
-            "Education",
-            "التعليم"
-        ],
-
-        educationText: [
-            "University: Al-Zahrawi University<br>Department: CSE<br>Field of Interest: Penetration Testing",
-            "الجامعة: جامعة الزهراوي<br>القسم: CSE<br>مجال الاهتمام: اختبار الاختراق"
-        ],
-
-        interestsTitle: [
-            "Professional Interests",
-            "الاهتمامات المهنية"
-        ],
-
-        contactTitle: [
-            "Contact Information",
-            "معلومات التواصل"
-        ],
-
-        social: [
-            "LinkedIn: Add your profile link",
-            "LinkedIn: أضف رابط حسابك"
-        ]
-
-    };
-
-    for (const id in translations) {
-
-        const element = document.getElementById(id);
-
-        element.innerHTML =
-            translations[id][arabic ? 1 : 0];
-
-    }
-
-    document.getElementById("skills").innerHTML =
-        arabic ?
-
-        `
-        <li>أساسيات الأمن السيبراني</li>
-        <li>أساسيات اختبار الاختراق</li>
-        <li>Kali Linux وأنظمة Linux</li>
-        <li>شبكات الحاسوب والتوجيه</li>
-        <li>أساسيات أمن الشبكات</li>
-        <li>HTML وCSS وJavaScript</li>
-        <li>أساسيات Python وC++</li>
-        <li>Cisco Packet Tracer</li>
-        <li>مختبرات الاختراق الأخلاقي</li>
-        ` :
-
-        `
-        <li>Cybersecurity Fundamentals</li>
-        <li>Penetration Testing Fundamentals</li>
-        <li>Kali Linux and Linux Command Line</li>
-        <li>Computer Networks and Routing</li>
-        <li>Network Security Fundamentals</li>
-        <li>HTML, CSS and JavaScript</li>
-        <li>Python and C++ Fundamentals</li>
-        <li>Cisco Packet Tracer</li>
-        <li>Ethical Hacking Practical Labs</li>
-        `;
-
-    document.getElementById("projects").innerHTML =
-        arabic ?
-
-        `
-        <li>تصميم موقع شخصي باستخدام GitHub Pages</li>
-        <li>مختبرات شبكات باستخدام Cisco Packet Tracer</li>
-        <li>تمارين وتطبيقات عملية في الأمن السيبراني</li>
-        <li>بيئات تدريب Linux وKali Linux</li>
-        ` :
-
-        `
-        <li>Personal Portfolio Website using GitHub Pages</li>
-        <li>Computer Networking Labs using Cisco Packet Tracer</li>
-        <li>Cybersecurity Learning and Practical Exercises</li>
-        <li>Linux and Kali Linux Practice Environments</li>
-        `;
-
-    document.getElementById("interests").innerHTML =
-        arabic ?
-
-        `
-        <li>اختبار الاختراق</li>
-        <li>مركز العمليات الأمنية SOC</li>
-        <li>أمن الشبكات</li>
-        <li>أمن تطبيقات الويب</li>
-        <li>الاختراق الأخلاقي</li>
-        ` :
-
-        `
-        <li>Penetration Testing</li>
-        <li>Security Operations Center (SOC)</li>
-        <li>Network Security</li>
-        <li>Web Application Security</li>
-        <li>Ethical Hacking</li>
-        `;
-
-}
-
-</script>
+<script src="cv.js?v=20261215-sec1" defer></script>
 
 </body>
 </html>
