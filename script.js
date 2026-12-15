@@ -213,10 +213,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. CYBER PARTICLE BACKGROUND
   // ==================================
 
-  if (
-    hero &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero) {
     const canvas = document.createElement("canvas");
     canvas.className = "cyber-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -291,7 +290,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      animationFrame = requestAnimationFrame(drawParticles);
+      if (!prefersReducedMotion) {
+        animationFrame = requestAnimationFrame(drawParticles);
+      }
     }
 
     resizeCanvas();
@@ -335,7 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 10. SITE-WIDE AMBIENT CYBER LAYER
   // ==================================
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  {
     const ambientCanvas = document.createElement("canvas");
     ambientCanvas.className = "ambient-canvas";
     ambientCanvas.setAttribute("aria-hidden", "true");
@@ -400,7 +401,9 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       });
-      ambientFrame = requestAnimationFrame(drawAmbient);
+      if (!prefersReducedMotion) {
+        ambientFrame = requestAnimationFrame(drawAmbient);
+      }
     }
 
     resizeAmbient();
