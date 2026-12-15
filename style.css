@@ -2357,3 +2357,100 @@ section[id] { scroll-margin-top: 92px; }
   direction: rtl !important;
   unicode-bidi: isolate !important;
 }
+
+
+/* Expanded project details: visual preview, technologies, skills and navigation */
+.project-detail-dialog {
+  width: min(680px, calc(100% - 28px));
+  max-height: min(86vh, 820px);
+  padding: 0;
+  overflow-x: hidden;
+}
+.project-detail-shell { padding: clamp(20px, 4vw, 34px); }
+.project-detail-top {
+  display: grid;
+  grid-template-columns: minmax(130px,  .72fr) minmax(0, 1.4fr);
+  gap: 22px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(201,168,106,.2);
+}
+.detail-project-visual {
+  min-height: 170px;
+  border-radius: 14px;
+  overflow: hidden;
+  transform: none !important;
+  pointer-events: none;
+}
+.detail-project-visual b { font-size: clamp(15px, 3vw, 22px); }
+.project-detail-meta { min-width: 0; }
+.project-detail-meta h2 {
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+.project-detail-dialog .detail-summary {
+  margin: 0;
+  line-height: 1.85;
+}
+.project-detail-dialog .detail-section { margin-top: 22px; }
+.project-detail-dialog .detail-section h3 {
+  margin: 0 0 12px;
+  color: var(--gold, #c9a86a);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid rgba(111,169,235,.28);
+  border-radius: 8px;
+  background: rgba(58,116,180,.12);
+  color: #dce8fa;
+  font-size: 12px;
+}
+.project-detail-dialog .detail-section ul {
+  margin: 0;
+  padding-inline-start: 22px;
+  color: var(--muted, #a8adba);
+  line-height: 2;
+  font-size: 14px;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.detail-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+}
+.detail-action-primary {
+  color: #10131b;
+  background: linear-gradient(110deg, #c9a86a, #f1d99d);
+}
+.detail-action-secondary {
+  color: var(--gold, #e0c184);
+  border: 1px solid rgba(201,168,106,.48);
+  background: rgba(201,168,106,.08);
+}
+.project-detail-dialog .detail-close { margin-top: 18px; }
+@media (max-width: 560px) {
+  .project-detail-top { grid-template-columns: 1fr; gap: 16px; }
+  .detail-project-visual { min-height: 145px; }
+  .detail-actions { flex-direction: column; }
+  .detail-actions a { width: 100%; }
+}
