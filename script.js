@@ -329,6 +329,108 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+
+
+  // ==================================
+  // 10. SITE-WIDE AMBIENT CYBER LAYER
+  // ==================================
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ambientCanvas = document.createElement("canvas");
+    ambientCanvas.className = "ambient-canvas";
+    ambientCanvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ambientCanvas);
+
+    const ambientCtx = ambientCanvas.getContext("2d");
+    let ambientParticles = [];
+    let ambientFrame = 0;
+    let ambientWidth = 0;
+    let ambientHeight = 0;
+
+    function resizeAmbient() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      ambientWidth = window.innerWidth;
+      ambientHeight = window.innerHeight;
+      ambientCanvas.width = ambientWidth * ratio;
+      ambientCanvas.height = ambientHeight * ratio;
+      ambientCanvas.style.width = ambientWidth + "px";
+      ambientCanvas.style.height = ambientHeight + "px";
+      ambientCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const amount = Math.min(46, Math.max(22, Math.floor(ambientWidth / 18)));
+      ambientParticles = Array.from({ length: amount }, (_, index) => ({
+        x: Math.random() * ambientWidth,
+        y: Math.random() * ambientHeight,
+        vx: (Math.random() - .5) * .22,
+        vy: (Math.random() - .5) * .22,
+        radius: Math.random() * 1.35 + .45,
+        blue: index % 3 === 0,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawAmbient() {
+      ambientCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+      ambientParticles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -5 || p.x > ambientWidth + 5) p.vx *= -1;
+        if (p.y < -5 || p.y > ambientHeight + 5) p.vy *= -1;
+
+        const pulse = .48 + Math.sin(Date.now() * .001 + p.phase) * .16;
+        const color = p.blue ? "105,165,255" : "201,168,106";
+
+        ambientCtx.beginPath();
+        ambientCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ambientCtx.fillStyle = `rgba(${color},${pulse})`;
+        ambientCtx.fill();
+
+        for (let next = index + 1; next < ambientParticles.length; next++) {
+          const q = ambientParticles[next];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 118) {
+            ambientCtx.beginPath();
+            ambientCtx.moveTo(p.x, p.y);
+            ambientCtx.lineTo(q.x, q.y);
+            ambientCtx.strokeStyle = `rgba(${color},${.075 * (1 - distance / 118)})`;
+            ambientCtx.lineWidth = .65;
+            ambientCtx.stroke();
+          }
+        }
+      });
+      ambientFrame = requestAnimationFrame(drawAmbient);
+    }
+
+    resizeAmbient();
+    drawAmbient();
+    window.addEventListener("resize", resizeAmbient, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      cancelAnimationFrame(ambientFrame);
+      if (!document.hidden) drawAmbient();
+    });
+
+    // Subtle pointer-following light on desktop devices.
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const pointerLight = document.createElement("div");
+      pointerLight.className = "pointer-light";
+      pointerLight.setAttribute("aria-hidden", "true");
+      document.body.appendChild(pointerLight);
+
+      window.addEventListener("pointermove", event => {
+        pointerLight.style.setProperty("--pointer-x", event.clientX + "px");
+        pointerLight.style.setProperty("--pointer-y", event.clientY + "px");
+        pointerLight.classList.add("pointer-light-active");
+      }, { passive: true });
+
+      document.documentElement.addEventListener("pointerleave", () => {
+        pointerLight.classList.remove("pointer-light-active");
+      });
+    }
+  }
+
 });
 
 /* PREMIUM GOLD SCROLL PROGRESS */
