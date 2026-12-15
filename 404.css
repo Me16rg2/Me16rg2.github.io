@@ -1,0 +1,10 @@
+.error-page {
+  min-height: 75vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.error-page h1 { margin: 0; }
