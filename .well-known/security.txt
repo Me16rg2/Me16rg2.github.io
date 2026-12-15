@@ -1,0 +1,3 @@
+Contact: https://github.com/Me16rg2
+Preferred-Languages: en, ar
+Canonical: https://me16rg2.github.io/.well-known/security.txt
