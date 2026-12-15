@@ -2080,3 +2080,141 @@ body::after {
     background: radial-gradient(285px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(73,158,255,.30), rgba(201,168,106,.14) 38%, transparent 77%) !important;
   }
 }
+
+
+/* PROJECTS + SKILLS — polished interactive cards and scroll choreography */
+.service,
+.project,
+.skill-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition:
+    transform .42s cubic-bezier(.2,.75,.25,1),
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+.service::before,
+.project::before,
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at 50% 0%,
+    rgba(72,157,255,.16),
+    rgba(201,168,106,.07) 42%,
+    transparent 72%
+  );
+  transition: opacity .35s ease;
+}
+.service::after,
+.skill-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  opacity: .35;
+  background: linear-gradient(90deg, transparent, rgba(201,168,106,.9), rgba(76,166,255,.85), transparent);
+  transform: scaleX(.35);
+  transform-origin: center;
+  transition: transform .45s ease, opacity .35s ease;
+}
+.service:hover,
+.project:hover,
+.skill-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(100,174,255,.48) !important;
+  box-shadow:
+    0 18px 48px rgba(0,0,0,.28),
+    0 0 24px rgba(67,145,255,.12),
+    inset 0 1px 0 rgba(255,255,255,.055);
+}
+.service:hover::before,
+.project:hover::before,
+.skill-card:hover::before { opacity: 1; }
+.service:hover::after,
+.skill-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.service .icon {
+  transition: transform .45s cubic-bezier(.2,.75,.25,1), color .35s ease, text-shadow .35s ease;
+}
+.service:hover .icon {
+  transform: translateY(-4px) rotate(-7deg) scale(1.12);
+  color: #8bcaff;
+  text-shadow: 0 0 18px rgba(75,164,255,.55);
+}
+.project .project-visual {
+  transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .45s ease;
+}
+.project:hover .project-visual {
+  transform: scale(1.035);
+  filter: saturate(1.12) brightness(1.08);
+}
+.project .project-caption h3,
+.skill-card h3,
+.service h3 {
+  transition: color .3s ease, text-shadow .3s ease;
+}
+.project:hover .project-caption h3,
+.skill-card:hover h3,
+.service:hover h3 {
+  color: #f0d69c;
+  text-shadow: 0 0 16px rgba(201,168,106,.16);
+}
+
+/* Stagger card entrances as each section enters the viewport */
+.service-grid > .service:nth-child(2),
+.projects > .project:nth-child(2),
+.skills-grid > .skill-card:nth-child(2) { transition-delay: .07s; }
+.service-grid > .service:nth-child(3),
+.projects > .project:nth-child(3),
+.skills-grid > .skill-card:nth-child(3) { transition-delay: .14s; }
+.service-grid > .service:nth-child(4),
+.skills-grid > .skill-card:nth-child(4) { transition-delay: .21s; }
+.service-grid > .service:nth-child(5),
+.skills-grid > .skill-card:nth-child(5) { transition-delay: .28s; }
+.service-grid > .service:nth-child(6),
+.skills-grid > .skill-card:nth-child(6) { transition-delay: .35s; }
+
+/* Clear keyboard focus and touch feedback */
+.service:focus-within,
+.project:focus-within,
+.skill-card:focus-within {
+  outline: 1px solid rgba(201,168,106,.7);
+  outline-offset: 3px;
+}
+@media (hover: none) {
+  .service:active,
+  .project:active,
+  .skill-card:active {
+    transform: scale(.985);
+    border-color: rgba(100,174,255,.5) !important;
+  }
+}
+@media (max-width: 600px) {
+  .service:hover,
+  .project:hover,
+  .skill-card:hover { transform: none; }
+  .service::before,
+  .project::before,
+  .skill-card::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service, .project, .skill-card,
+  .service::before, .project::before, .skill-card::before,
+  .service::after, .skill-card::after,
+  .project .project-visual, .service .icon {
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
