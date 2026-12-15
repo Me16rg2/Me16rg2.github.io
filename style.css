@@ -2056,3 +2056,27 @@ body::after {
     ) !important;
   }
 }
+
+/* REFINED CYBER ATMOSPHERE — fluid drift, softer grid, clearer focal point */
+body::after {
+  opacity: .105 !important;
+  background-position: var(--grid-shift-x, 0px) var(--grid-shift-y, 0px), var(--grid-shift-x, 0px) var(--grid-shift-y, 0px), 0 0 !important;
+  transition: background-position .35s ease-out;
+}
+.ambient-canvas { opacity: .62 !important; }
+.pointer-light {
+  background: radial-gradient(390px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(73,158,255,.27), rgba(201,168,106,.12) 34%, rgba(73,158,255,.045) 57%, transparent 76%) !important;
+  transition: opacity .3s ease !important;
+}
+.portrait-frame {
+  filter: drop-shadow(0 0 22px rgba(73,160,255,.23)) drop-shadow(0 0 32px rgba(201,168,106,.16)) !important;
+}
+.portrait-frame::before { box-shadow: 0 0 22px rgba(77,174,255,.42), inset 0 0 14px rgba(77,174,255,.10) !important; }
+.portrait-frame::after { box-shadow: 0 0 22px rgba(201,168,106,.34), inset 0 0 14px rgba(201,168,106,.09) !important; }
+@media (max-width: 600px) {
+  body::after { opacity: .145 !important; background-size: 56px 56px, 56px 56px, 112px 112px !important; }
+  .ambient-canvas { opacity: .52 !important; }
+  .pointer-light {
+    background: radial-gradient(285px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(73,158,255,.30), rgba(201,168,106,.14) 38%, transparent 77%) !important;
+  }
+}
