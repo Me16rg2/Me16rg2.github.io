@@ -1885,3 +1885,21 @@ body::after {
     body::after { animation: none !important; }
     .pointer-light { display: none !important; }
 }
+
+
+/* EXPLICIT PORTRAIT MOTION REQUEST: keep the diamond frame rotating
+   even when the device has reduced-motion enabled. */
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame::before {
+    animation: diamondOrbit 22s linear infinite !important;
+  }
+  .portrait-frame::after {
+    animation: diamondOrbitReverse 30s linear infinite !important;
+  }
+  .portrait-frame .portrait-glow {
+    animation: portraitGoldOrbit 26s linear infinite !important;
+  }
+  .portrait-frame .portrait-glow::before {
+    animation: portraitShadowOrbit 34s linear infinite !important;
+  }
+}
