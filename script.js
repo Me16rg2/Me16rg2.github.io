@@ -635,8 +635,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const summary = document.createElement("p");
         summary.className = "detail-summary";
-        summary.textContent = isArabic ? details.summaryAr : details.summaryEn;
         summary.setAttribute("dir", isArabic ? "rtl" : "ltr");
+        if (isArabic) {
+          const mixedTerms = /(Cisco Packet Tracer|Static Routing|SHA-256|RIP|NAT|IPv4|TTL|Protocol|IP)/gi;
+          let lastIndex = 0;
+          let match;
+          while ((match = mixedTerms.exec(details.summaryAr)) !== null) {
+            summary.appendChild(document.createTextNode(details.summaryAr.slice(lastIndex, match.index)));
+            const isolatedTerm = document.createElement("bdi");
+            isolatedTerm.setAttribute("dir", "ltr");
+            isolatedTerm.textContent = match[0];
+            summary.appendChild(isolatedTerm);
+            lastIndex = match.index + match[0].length;
+          }
+          summary.appendChild(document.createTextNode(details.summaryAr.slice(lastIndex)));
+        } else {
+          summary.textContent = details.summaryEn;
+        }
 
         meta.append(kicker, heading, summary);
         top.appendChild(meta);
