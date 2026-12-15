@@ -1701,3 +1701,25 @@ section {
         animation: none !important;
     }
 }
+
+/* PREMIUM INTERACTIVE LIGHT */
+
+.hero-cursor-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(45, 145, 255, .20) 0%,
+        rgba(45, 145, 255, .08) 35%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    transition: opacity .35s ease;
+    will-change: left, top;
+}
