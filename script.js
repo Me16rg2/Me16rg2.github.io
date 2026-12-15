@@ -524,22 +524,76 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("blur", () => card.classList.remove("spot-active"), true);
   });
 
-  // Open an accessible detail panel using the real title and description on each project card.
+  // Rich, bilingual project detail panels. All content is based on the portfolio entries.
   const projects = document.querySelectorAll(".projects .project");
   if (projects.length) {
     const dialog = document.createElement("dialog");
     dialog.className = "project-detail-dialog";
     dialog.setAttribute("aria-labelledby", "project-detail-title");
     document.body.appendChild(dialog);
+    let lastOpenedCard = null;
+
+    const projectDetails = [
+      {
+        technologies: ["Cisco Packet Tracer", "RIP", "Static Routing", "NAT"],
+        technologiesAr: ["Cisco Packet Tracer", "RIP", "Static Routing", "NAT"],
+        skills: [
+          "Configuring routing scenarios",
+          "Understanding packet forwarding",
+          "Practicing network address translation"
+        ],
+        skillsAr: [
+          "إعداد سيناريوهات التوجيه",
+          "فهم آلية تمرير حزم البيانات",
+          "التدرب على ترجمة عناوين الشبكة NAT"
+        ],
+        summaryAr: "مختبر أكاديمي لتطبيق مفاهيم التوجيه الثابت وRIP وNAT باستخدام Cisco Packet Tracer.",
+        summaryEn: "An academic lab applying static routing, RIP and NAT concepts with Cisco Packet Tracer."
+      },
+      {
+        technologies: ["IPv4", "TTL", "IP Protocol", "Packet Header"],
+        technologiesAr: ["IPv4", "TTL", "IP Protocol", "Packet Header"],
+        skills: [
+          "Locating fields in an IPv4 header",
+          "Identifying TTL and protocol values",
+          "Reading source and destination IP addresses"
+        ],
+        skillsAr: [
+          "تحديد الحقول داخل ترويسة IPv4",
+          "استخراج قيم TTL وProtocol",
+          "قراءة عنواني IP للمصدر والوجهة"
+        ],
+        summaryAr: "تحليل حقول ترويسة IPv4 والتركيز على TTL والبروتوكول وعناوين IP.",
+        summaryEn: "An IPv4 header analysis focused on TTL, protocol and source/destination IP fields."
+      },
+      {
+        technologies: ["SHA-256", "Cryptographic Hashing", "Data Integrity"],
+        technologiesAr: ["SHA-256", "Cryptographic Hashing", "Data Integrity"],
+        skills: [
+          "Generating SHA-256 hashes",
+          "Comparing hash outputs",
+          "Understanding the avalanche effect and integrity"
+        ],
+        skillsAr: [
+          "إنشاء قيم التجزئة باستخدام SHA-256",
+          "مقارنة مخرجات التجزئة",
+          "فهم تأثير الانهيار ومفهوم سلامة البيانات"
+        ],
+        summaryAr: "تجربة أكاديمية لفهم SHA-256 والتجزئة الرقمية وسلامة البيانات وتأثير الانهيار.",
+        summaryEn: "An academic exercise exploring SHA-256, digital hashing, data integrity and the avalanche effect."
+      }
+    ];
 
     const closeDialog = () => {
       if (typeof dialog.close === "function" && dialog.open) dialog.close();
+      else dialog.removeAttribute("open");
     };
 
     projects.forEach((card, index) => {
       const title = card.querySelector(".project-caption h3");
       const description = card.querySelector(".project-caption p");
       const category = card.querySelector(".project-caption label");
+      const visual = card.querySelector(".project-visual");
       if (!title || !description) return;
 
       card.setAttribute("tabindex", "0");
@@ -548,11 +602,27 @@ document.addEventListener("DOMContentLoaded", () => {
       card.setAttribute("aria-label", "View project details: " + title.textContent.trim());
 
       const openDetails = () => {
+        lastOpenedCard = card;
+        const details = projectDetails[index] || projectDetails[0];
+        const isArabic = document.documentElement.lang === "ar";
         const safeTitle = title.textContent.trim();
-        const safeDescription = description.textContent.trim();
         const safeCategory = category ? category.textContent.trim() : "PROJECT";
         dialog.replaceChildren();
 
+        const shell = document.createElement("div");
+        shell.className = "project-detail-shell";
+
+        const top = document.createElement("div");
+        top.className = "project-detail-top";
+        if (visual) {
+          const preview = visual.cloneNode(true);
+          preview.classList.add("detail-project-visual");
+          preview.setAttribute("aria-hidden", "true");
+          top.appendChild(preview);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "project-detail-meta";
         const kicker = document.createElement("small");
         kicker.className = "detail-kicker";
         kicker.textContent = "PROJECT / " + String(index + 1).padStart(2, "0") + " — " + safeCategory;
@@ -563,21 +633,63 @@ document.addEventListener("DOMContentLoaded", () => {
         heading.textContent = safeTitle;
         heading.setAttribute("dir", "ltr");
 
-        const body = document.createElement("p");
-        body.textContent = safeDescription;
-        body.setAttribute("dir", "ltr");
+        const summary = document.createElement("p");
+        summary.className = "detail-summary";
+        summary.textContent = isArabic ? details.summaryAr : details.summaryEn;
+        summary.setAttribute("dir", isArabic ? "rtl" : "ltr");
 
-        const note = document.createElement("p");
-        note.textContent = "This portfolio entry presents an academic project or practical learning exercise.";
-        note.setAttribute("dir", "ltr");
+        meta.append(kicker, heading, summary);
+        top.appendChild(meta);
+
+        const techSection = document.createElement("section");
+        techSection.className = "detail-section";
+        const techHeading = document.createElement("h3");
+        techHeading.textContent = isArabic ? "التقنيات والمفاهيم" : "TECHNOLOGIES & CONCEPTS";
+        const techList = document.createElement("div");
+        techList.className = "detail-tags";
+        (isArabic ? details.technologiesAr : details.technologies).forEach(item => {
+          const tag = document.createElement("span");
+          tag.textContent = item;
+          techList.appendChild(tag);
+        });
+        techSection.append(techHeading, techList);
+
+        const skillsSection = document.createElement("section");
+        skillsSection.className = "detail-section";
+        const skillsHeading = document.createElement("h3");
+        skillsHeading.textContent = isArabic ? "المهارات التي يبرزها المشروع" : "SKILLS DEMONSTRATED";
+        const skillsList = document.createElement("ul");
+        (isArabic ? details.skillsAr : details.skills).forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          skillsList.appendChild(li);
+        });
+        skillsSection.append(skillsHeading, skillsList);
+
+        const actions = document.createElement("div");
+        actions.className = "detail-actions";
+        const skillsLink = document.createElement("a");
+        skillsLink.className = "detail-action-primary";
+        skillsLink.href = "#skills";
+        skillsLink.textContent = isArabic ? "استكشف المهارات المرتبطة ↗" : "Explore related skills ↗";
+        skillsLink.addEventListener("click", closeDialog);
+
+        const contactLink = document.createElement("a");
+        contactLink.className = "detail-action-secondary";
+        contactLink.href = "#contact";
+        contactLink.textContent = isArabic ? "تواصل حول المشروع" : "Discuss this project";
+        contactLink.addEventListener("click", closeDialog);
+        actions.append(skillsLink, contactLink);
 
         const close = document.createElement("button");
         close.type = "button";
         close.className = "detail-close";
-        close.textContent = document.documentElement.lang === "ar" ? "إغلاق" : "Close";
+        close.textContent = isArabic ? "إغلاق" : "Close";
         close.addEventListener("click", closeDialog);
 
-        dialog.append(kicker, heading, body, note, close);
+        shell.append(top, techSection, skillsSection, actions, close);
+        dialog.appendChild(shell);
+        dialog.setAttribute("dir", isArabic ? "rtl" : "ltr");
         if (typeof dialog.showModal === "function") dialog.showModal();
         else dialog.setAttribute("open", "");
       };
@@ -596,11 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.target === dialog) closeDialog();
     });
     dialog.addEventListener("close", () => {
-      const active = document.activeElement;
-      if (active && active.classList.contains("detail-close")) {
-        const card = active.closest(".project");
-        if (card) card.focus();
-      }
+      if (lastOpenedCard) lastOpenedCard.focus();
     });
   }
 
