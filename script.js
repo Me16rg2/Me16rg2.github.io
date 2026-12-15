@@ -332,68 +332,45 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =====================================
-   PREMIUM INTERACTIVE EFFECTS
-===================================== */
 
+/* PREMIUM GOLD SCROLL PROGRESS */
 (() => {
-    const style = document.createElement("style");
+    const oldBar = document.getElementById("scroll-progress");
+    if (oldBar) oldBar.remove();
 
-    style.textContent = `
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background: linear-gradient(90deg, #c9a86a, #63cfff);
-            z-index: 99999;
-            box-shadow: 0 0 12px rgba(201,168,106,.6);
-            pointer-events: none;
-        }
+    const bar = document.createElement("div");
+    bar.id = "scroll-progress";
 
-        header {
-            transition: padding .3s ease, background .3s ease;
-        }
+    Object.assign(bar.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "0%",
+        height: "5px",
+        background: "#ffd700",
+        boxShadow: "0 0 12px #ffd700",
+        zIndex: "2147483647",
+        pointerEvents: "none",
+        transition: "width 0.08s linear"
+    });
 
-        header.scrolled {
-            background: rgba(7,9,14,.94);
-            backdrop-filter: blur(14px);
-        }
+    document.body.appendChild(bar);
 
-        @media (prefers-reduced-motion: reduce) {
-            header {
-                transition: none;
-            }
-        }
-    `;
-
-    document.head.appendChild(style);
-
-    const progress = document.createElement("div");
-    progress.id = "scroll-progress";
-    document.body.appendChild(progress);
-
-    function updateEffects() {
-        const scrollable =
+    function updateProgress() {
+        const total =
             document.documentElement.scrollHeight - window.innerHeight;
 
-        const percentage = scrollable > 0
-            ? (window.scrollY / scrollable) * 100
+        const progress = total > 0
+            ? (window.scrollY / total) * 100
             : 0;
 
-        progress.style.width = percentage + "%";
-
-        const header = document.querySelector("header");
-
-        if (header) {
-            header.classList.toggle("scrolled", window.scrollY > 50);
-        }
+        bar.style.width = progress + "%";
     }
 
-    window.addEventListener("scroll", updateEffects, {
+    window.addEventListener("scroll", updateProgress, {
         passive: true
     });
 
-    updateEffects();
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
 })();
-
