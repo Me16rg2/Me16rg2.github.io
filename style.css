@@ -1399,3 +1399,65 @@ section {
         animation: none;
     }
 }
+
+/* SQUARE ROTATING PORTRAIT FRAME */
+.portrait-frame {
+    width: 155px;
+    height: 155px;
+    margin: 0 auto 30px;
+    position: relative;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    isolation: isolate;
+}
+
+.portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 3px solid #d6ad55;
+    border-left-color: transparent;
+    border-right-color: #f5d98b;
+    border-radius: 2px;
+    animation: squareRotate 5s linear infinite;
+    z-index: -1;
+    box-shadow: 0 0 18px rgba(214,173,85,.35);
+}
+
+.portrait,
+.portrait-fallback {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.portrait-fallback {
+    display: none;
+    place-items: center;
+}
+
+@keyframes squareRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.portrait-frame .online-dot {
+    z-index: 3;
+}
+
+@media (max-width: 600px) {
+    .portrait-frame {
+        width: 135px;
+        height: 135px;
+    }
+}
