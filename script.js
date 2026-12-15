@@ -411,23 +411,26 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!document.hidden) drawAmbient();
     });
 
-    // Subtle pointer-following light on desktop devices.
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const pointerLight = document.createElement("div");
-      pointerLight.className = "pointer-light";
-      pointerLight.setAttribute("aria-hidden", "true");
-      document.body.appendChild(pointerLight);
+    // Interactive ambient light: mouse, trackpad, and touch screens.
+    const pointerLight = document.createElement("div");
+    pointerLight.className = "pointer-light";
+    pointerLight.setAttribute("aria-hidden", "true");
+    document.body.appendChild(pointerLight);
 
-      window.addEventListener("pointermove", event => {
-        pointerLight.style.setProperty("--pointer-x", event.clientX + "px");
-        pointerLight.style.setProperty("--pointer-y", event.clientY + "px");
-        pointerLight.classList.add("pointer-light-active");
-      }, { passive: true });
-
-      document.documentElement.addEventListener("pointerleave", () => {
-        pointerLight.classList.remove("pointer-light-active");
-      });
+    function movePointerLight(event) {
+      if (typeof event.clientX !== "number" || typeof event.clientY !== "number") return;
+      pointerLight.style.setProperty("--pointer-x", event.clientX + "px");
+      pointerLight.style.setProperty("--pointer-y", event.clientY + "px");
+      pointerLight.classList.add("pointer-light-active");
     }
+
+    window.addEventListener("pointermove", movePointerLight, { passive: true });
+    window.addEventListener("pointerdown", movePointerLight, { passive: true });
+
+    // Hide only when a mouse leaves the page; touch users can reveal it again with a tap.
+    document.documentElement.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") pointerLight.classList.remove("pointer-light-active");
+    });
   }
 
 });
