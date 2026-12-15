@@ -356,13 +356,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ambientCanvas.style.height = ambientHeight + "px";
       ambientCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const amount = Math.min(46, Math.max(22, Math.floor(ambientWidth / 18)));
+      const amount = Math.min(64, Math.max(30, Math.floor(ambientWidth / 13)));
       ambientParticles = Array.from({ length: amount }, (_, index) => ({
         x: Math.random() * ambientWidth,
         y: Math.random() * ambientHeight,
         vx: (Math.random() - .5) * .22,
         vy: (Math.random() - .5) * .22,
-        radius: Math.random() * 1.35 + .45,
+        radius: Math.random() * 1.75 + .85,
         blue: index % 3 === 0,
         phase: Math.random() * Math.PI * 2
       }));
@@ -382,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Soft halo makes each particle visible without becoming visually noisy.
         ambientCtx.save();
-        ambientCtx.shadowBlur = p.blue ? 13 : 11;
+        ambientCtx.shadowBlur = p.blue ? 21 : 18;
         ambientCtx.shadowColor = `rgba(${color},.72)`;
         ambientCtx.beginPath();
         ambientCtx.arc(p.x, p.y, p.radius * 1.25, 0, Math.PI * 2);
@@ -395,8 +395,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distance = Math.hypot(dx, dy);
-          if (distance < 142) {
-            const alpha = .13 * (1 - distance / 142);
+          if (distance < 168) {
+            const alpha = .22 * (1 - distance / 168);
             const link = ambientCtx.createLinearGradient(p.x, p.y, q.x, q.y);
             link.addColorStop(0, `rgba(${color},${alpha})`);
             link.addColorStop(1, `rgba(${q.blue ? "91,174,255" : "225,190,119"},${alpha})`);
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ambientCtx.moveTo(p.x, p.y);
             ambientCtx.lineTo(q.x, q.y);
             ambientCtx.strokeStyle = link;
-            ambientCtx.lineWidth = .85;
+            ambientCtx.lineWidth = 1.05;
             ambientCtx.stroke();
           }
         }
