@@ -10,6 +10,18 @@
   Origin-Agent-Cluster: ?1
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; form-action 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests
 
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/cv.html
+  Cache-Control: no-cache
+
+/404.html
+  Cache-Control: no-cache
+
 /profile.jpg
   Cache-Control: public, max-age=86400
 
@@ -24,9 +36,6 @@
 
 /cv.js
   Cache-Control: public, max-age=3600
-
-/cv.html
-  Cache-Control: public, max-age=300
 
 /404.css
   Cache-Control: public, max-age=3600
