@@ -556,16 +556,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const kicker = document.createElement("small");
         kicker.className = "detail-kicker";
         kicker.textContent = "PROJECT / " + String(index + 1).padStart(2, "0") + " — " + safeCategory;
+        kicker.setAttribute("dir", "ltr");
 
         const heading = document.createElement("h2");
         heading.id = "project-detail-title";
         heading.textContent = safeTitle;
+        heading.setAttribute("dir", "ltr");
 
         const body = document.createElement("p");
         body.textContent = safeDescription;
+        body.setAttribute("dir", "ltr");
 
         const note = document.createElement("p");
         note.textContent = "This portfolio entry presents an academic project or practical learning exercise.";
+        note.setAttribute("dir", "ltr");
 
         const close = document.createElement("button");
         close.type = "button";
