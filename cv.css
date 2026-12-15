@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #090909;
+    color: #eee8dc;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #b99a6240;
+}
+
+.logo {
+    color: #d2b477;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+button, .btn {
+    background: #b99a62;
+    color: #090909;
+    border: none;
+    padding: 11px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+button:hover, .btn:hover {
+    background: #e0c58e;
+}
+
+main {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 25px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.hero img {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border: 3px solid #b99a62;
+    border-radius: 50%;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #d2b477;
+}
+
+h2 {
+    color: #d2b477;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+section {
+    padding: 25px;
+    margin: 22px 0;
+    border: 1px solid #b99a6240;
+    background: #ffffff05;
+    border-radius: 8px;
+}
+
+p {
+    color: #c9c3b8;
+}
+
+ul {
+    padding-left: 24px;
+}
+
+li {
+    margin: 8px 0;
+    color: #c9c3b8;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    border-top: 1px solid #b99a6230;
+}
+
+body.ar {
+    direction: rtl;
+}
+
+#educationText { white-space: pre-line; }
+
+body.ar ul {
+    padding-right: 24px;
+    padding-left: 0;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header button,
+    .actions {
+        display: none;
+    }
+
+    section {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    p, li {
+        color: #333;
+    }
+
+    .hero img {
+        border-color: #777;
+    }
+
+    footer {
+        color: #555;
+    }
+}
