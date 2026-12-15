@@ -331,8 +331,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-/* =====================================
-
 /* PREMIUM GOLD SCROLL PROGRESS */
 (() => {
     const oldBar = document.getElementById("scroll-progress");
