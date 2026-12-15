@@ -2023,3 +2023,36 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: gridDrift 30s linear infinite !important; }
 }
+
+
+/* EXTRA CLARITY PASS: brighter particles, links and ambient light */
+.ambient-canvas {
+  opacity: .68 !important;
+}
+.pointer-light {
+  background: radial-gradient(
+    440px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(67,157,255,.29),
+    rgba(201,168,106,.14) 36%,
+    rgba(67,157,255,.06) 60%,
+    transparent 78%
+  ) !important;
+}
+.portrait-frame::before {
+  box-shadow: 0 0 23px rgba(77,174,255,.48), inset 0 0 17px rgba(77,174,255,.13);
+}
+.portrait-frame::after {
+  box-shadow: 0 0 24px rgba(201,168,106,.40), inset 0 0 16px rgba(201,168,106,.12);
+}
+@media (max-width: 600px) {
+  .ambient-canvas { opacity: .58 !important; }
+  body::after { opacity: .23 !important; }
+  .pointer-light {
+    background: radial-gradient(
+      285px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+      rgba(67,157,255,.34),
+      rgba(201,168,106,.17) 40%,
+      transparent 78%
+    ) !important;
+  }
+}
