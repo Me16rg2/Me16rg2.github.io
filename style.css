@@ -1903,3 +1903,21 @@ body::after {
     animation: portraitShadowOrbit 34s linear infinite !important;
   }
 }
+
+
+/* FINAL VISUAL LAYER ORDER + MOTION */
+.ambient-canvas {
+    z-index: 2 !important;
+    opacity: .42;
+}
+.pointer-light {
+    z-index: 4 !important;
+}
+body::after {
+    z-index: 1 !important;
+    animation: gridDrift 38s linear infinite !important;
+}
+@media (max-width: 600px) {
+    .ambient-canvas { opacity: .28; }
+    body::after { opacity: .075; animation: gridDrift 48s linear infinite !important; }
+}
