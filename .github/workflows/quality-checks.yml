@@ -1,0 +1,62 @@
+name: Portfolio quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "enterprise/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check cv.js
+
+      - name: Validate sitemap XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
+
+      - name: Verify production host references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          production = "https://me16rg2-github-io.pages.dev"
+          checks = {
+              "index.html": [f'<link rel="canonical" href="{production}/">', f'<meta property="og:url" content="{production}/">'],
+              "robots.txt": [f"Sitemap: {production}/sitemap.xml"],
+              "sitemap.xml": [f"{production}/", f"{production}/cv.html"],
+              "cv.html": [f'<link rel="canonical" href="{production}/cv.html">', production],
+          }
+
+          failures = []
+          for filename, expected in checks.items():
+              content = Path(filename).read_text(encoding="utf-8")
+              for item in expected:
+                  if item not in content:
+                      failures.append(f"{filename}: missing {item}")
+              if "https://me16rg2.github.io" in content:
+                  failures.append(f"{filename}: stale GitHub Pages production URL")
+
+          required = ["index.html", "style.css", "script.js", "cv.html", "cv.css", "cv.js", "_headers", "404.html", "404.css"]
+          for filename in required:
+              if not Path(filename).is_file():
+                  failures.append(f"missing required file: {filename}")
+
+          if failures:
+              raise SystemExit("\\n".join(failures))
+          print("Production-host and required-file checks passed.")
+          PY
