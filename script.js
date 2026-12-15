@@ -370,35 +370,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function drawAmbient() {
       ambientCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+
       ambientParticles.forEach((p, index) => {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.x < -5 || p.x > ambientWidth + 5) p.vx *= -1;
-        if (p.y < -5 || p.y > ambientHeight + 5) p.vy *= -1;
+        if (p.x < -8 || p.x > ambientWidth + 8) p.vx *= -1;
+        if (p.y < -8 || p.y > ambientHeight + 8) p.vy *= -1;
 
-        const pulse = .48 + Math.sin(Date.now() * .001 + p.phase) * .16;
-        const color = p.blue ? "105,165,255" : "201,168,106";
+        const pulse = .62 + Math.sin(Date.now() * .00115 + p.phase) * .22;
+        const color = p.blue ? "91,174,255" : "225,190,119";
 
+        // Soft halo makes each particle visible without becoming visually noisy.
+        ambientCtx.save();
+        ambientCtx.shadowBlur = p.blue ? 13 : 11;
+        ambientCtx.shadowColor = `rgba(${color},.72)`;
         ambientCtx.beginPath();
-        ambientCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ambientCtx.arc(p.x, p.y, p.radius * 1.25, 0, Math.PI * 2);
         ambientCtx.fillStyle = `rgba(${color},${pulse})`;
         ambientCtx.fill();
+        ambientCtx.restore();
 
         for (let next = index + 1; next < ambientParticles.length; next++) {
           const q = ambientParticles[next];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distance = Math.hypot(dx, dy);
-          if (distance < 118) {
+          if (distance < 142) {
+            const alpha = .13 * (1 - distance / 142);
+            const link = ambientCtx.createLinearGradient(p.x, p.y, q.x, q.y);
+            link.addColorStop(0, `rgba(${color},${alpha})`);
+            link.addColorStop(1, `rgba(${q.blue ? "91,174,255" : "225,190,119"},${alpha})`);
             ambientCtx.beginPath();
             ambientCtx.moveTo(p.x, p.y);
             ambientCtx.lineTo(q.x, q.y);
-            ambientCtx.strokeStyle = `rgba(${color},${.075 * (1 - distance / 118)})`;
-            ambientCtx.lineWidth = .65;
+            ambientCtx.strokeStyle = link;
+            ambientCtx.lineWidth = .85;
             ambientCtx.stroke();
           }
         }
       });
+
       ambientFrame = requestAnimationFrame(drawAmbient);
     }
 
