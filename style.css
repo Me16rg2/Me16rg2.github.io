@@ -2519,3 +2519,10 @@ section[id] { scroll-margin-top: 92px; }
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Performance and accessibility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-canvas, .pointer-light { display: none !important; }
+}
+img { max-width: 100%; }
