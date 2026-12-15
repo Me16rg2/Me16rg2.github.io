@@ -1627,3 +1627,77 @@ section {
         animation: none !important;
     }
 }
+
+/* PHASE 3 - PREMIUM 3D DIAMOND */
+
+.portrait-frame {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 0 18px rgba(50,150,255,.15));
+}
+
+.portrait-frame::before {
+    border-width: 2px;
+    border-color: rgba(75,190,255,.95);
+    box-shadow:
+        0 0 12px rgba(65,174,255,.65),
+        0 0 35px rgba(65,174,255,.35),
+        inset 0 0 15px rgba(65,174,255,.12);
+    animation: diamond3D 12s linear infinite;
+}
+
+.portrait-frame::after {
+    border-width: 1.5px;
+    border-color: rgba(235,205,145,.9);
+    box-shadow:
+        0 0 15px rgba(201,168,106,.5),
+        0 0 35px rgba(201,168,106,.2);
+    animation: diamond3DReverse 18s linear infinite;
+}
+
+.portrait-frame .portrait {
+    transition:
+        transform .7s ease,
+        box-shadow .7s ease;
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.45),
+        0 0 20px rgba(65,174,255,.22);
+}
+
+.portrait-frame:hover .portrait {
+    transform: translateZ(15px) scale(1.025);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.5),
+        0 0 35px rgba(65,174,255,.4);
+}
+
+@keyframes diamond3D {
+    from {
+        transform: rotate(45deg) rotateX(0deg);
+    }
+    50% {
+        transform: rotate(225deg) rotateX(15deg);
+    }
+    to {
+        transform: rotate(405deg) rotateX(0deg);
+    }
+}
+
+@keyframes diamond3DReverse {
+    from {
+        transform: rotate(45deg) rotateY(0deg);
+    }
+    50% {
+        transform: rotate(-135deg) rotateY(-15deg);
+    }
+    to {
+        transform: rotate(-315deg) rotateY(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait-frame::before,
+    .portrait-frame::after {
+        animation: none !important;
+    }
+}
