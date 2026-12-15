@@ -2526,3 +2526,5 @@ section[id] { scroll-margin-top: 92px; }
   .ambient-canvas, .pointer-light { display: none !important; }
 }
 img { max-width: 100%; }
+
+.cv-frame { border: 0; border-radius: 12px; }
